@@ -1,6 +1,6 @@
 # Exponent compression in nearly disjoint covering systems
 
-**Preprint v1 · 20 December 2026** · [Paper (PDF)](paper/NDCS-prime-power-compression.pdf) · [LaTeX source](paper/main.tex) · [日本語の証明ノート](docs/GENERAL_17_JA.md)
+**Yu Hashimoto** · **Preprint v1 · 20 December 2026** · [Paper (PDF)](paper/NDCS-prime-power-compression.pdf) · [LaTeX source](paper/main.tex) · [日本語の証明ノート](docs/GENERAL_17_JA.md)
 
 In 1988 Berger, Erdős, Felzenbaum and Fraenkel asked whether the integers can be covered by finitely many residue classes with distinct moduli greater than one, where two classes may meet only if their moduli are coprime. Such a cover is a *nearly disjoint covering system* (NDCS).
 
@@ -70,7 +70,7 @@ See [CITATION.cff](CITATION.cff).
 
 ## AI assistance
 
-AI assistance was used extensively in developing the arguments, writing the programs, checking calculations and preparing the manuscript. The case analysis and its translation into the computation require independent review. No priority claim is made.
+All proofs, the verification programs and the manuscript were produced by **OpenAI Codex Astra 6.3**, an AI system. Yu Hashimoto directed the work and is responsible for its publication. The Lean formalization and this repository were prepared with Claude (Anthropic). The case analysis and its translation into the computation require independent review. No priority claim is made.
 
 ## License
 

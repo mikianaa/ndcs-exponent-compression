@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: "If you use this work, please cite the preprint."
 title: "Exponent compression in nearly disjoint covering systems"
 authors:
-  - name: "ndcs-rigidity project"
+  - family-names: "Hashimoto"
+    given-names: "Yu"
 version: "1.0"
 date-released: "2026-12-20"
 license: MIT

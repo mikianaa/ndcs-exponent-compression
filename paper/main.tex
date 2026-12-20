@@ -8,7 +8,7 @@
 \definecolor{ink}{HTML}{132C43}
 \definecolor{sea}{HTML}{006862}
 \definecolor{slate}{HTML}{44596C}
-\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Exponent compression in nearly disjoint covering systems},pdfauthor={ndcs-rigidity project}]{hyperref}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Exponent compression in nearly disjoint covering systems},pdfauthor={Yu Hashimoto}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{slate}Nearly disjoint covering systems}
 \fancyhead[R]{\sffamily\small\color{slate}Preprint v1\quad 20 December 2026}
@@ -38,7 +38,7 @@
 \vspace{11pt}
 {\sffamily\bfseries\fontsize{26}{29}\selectfont\color{ink}Exponent compression in nearly\\disjoint covering systems\par}
 \vspace{8pt}
-{\sffamily\color{slate}ndcs-rigidity project\quad$\cdot$\quad 20 December 2026\quad$\cdot$\quad Computer-assisted proof\par}
+{\sffamily\color{slate}Yu Hashimoto\quad$\cdot$\quad 20 December 2026\quad$\cdot$\quad Computer-assisted proof\par}
 \vspace{8pt}
 {\color{sea}\hrule height .8pt}
 \vspace{10pt}
@@ -424,7 +424,7 @@ Consequently, on an irreducible covering set, exhibiting one cover with an avoid
 Allowing arbitrary powers already from $13$ in the same comparison gives upper bounds $1.047291944$, $1.044733563$ and $1.044579395$ for the nonsaturated \code{7f}, \code{35a3} and \code{35c2} cases respectively. These three diagnostic runs say only that the chosen estimates no longer suffice. A concrete next test is to retain the second digit at $13$ until the pair slots have been assigned, and to check the resulting comparison before optimizing thresholds. Another is to formalize Lemma~\ref{compress} independently of the numerical estimates.
 
 \paragraph{Provenance.}
-AI assistance was used extensively in developing the arguments, writing the verification programs, checking calculations and preparing the manuscript. The case analysis and its translation into the computation require independent review. No full formal verification or priority claim is made.
+All proofs in this paper, the verification programs and the manuscript were produced by OpenAI Codex Astra 6.3, an AI system. The author directed the work and takes responsibility for its publication. The case analysis and its translation into the computation require independent review. A partial Lean 4 formalization, covering the definitions and the deduction of Corollary~\ref{sf} from Theorem~\ref{thm}, was written with Claude (Anthropic). No full formal verification or priority claim is made.
 
 {\small
 \begin{thebibliography}{99}

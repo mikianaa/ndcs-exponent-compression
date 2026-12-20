@@ -21,6 +21,6 @@
 
 ## Decisions for the contributor
 
-- **Author line.** The paper currently names "ndcs-rigidity project". Hexagon links works to people through ORCID, so the author list needs at least one person.
+- **Author line.** The author is Yu Hashimoto, linked through ORCID. All proofs were produced by OpenAI Codex Astra 6.3. Hexagon does not allow AI systems as contributors, so declare it under the computational tools and in the provenance statement.
 - **Human understanding.** Choose all, some or none honestly. The paper's own provenance paragraph says that the case analysis and its translation into the computation still need independent review.
-- **Suggested provenance text, if "some" is chosen.** "The statements, the reduction to Theorem 4 and the reproducibility of the finite computations were checked by the submitter. The case analysis of Sections 3 to 7 and the translation of the distortion comparison into the verification programs were developed with AI assistance and have not been independently reviewed. A Lean 4 formalization covers the definitions and the deduction of Corollary 2 from Theorem 4."
+- **Suggested provenance text, if "some" is chosen.** "All proofs, the verification programs and the manuscript were produced by OpenAI Codex Astra 6.3. The statements, the reduction to Theorem 4 and the reproducibility of the finite computations were checked by the submitter. The case analysis of Sections 3 to 7 and the translation of the distortion comparison into the verification programs were developed with AI assistance and have not been independently reviewed. A Lean 4 formalization covers the definitions and the deduction of Corollary 2 from Theorem 4."
