@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint."
+title: "Exponent compression in nearly disjoint covering systems"
+authors:
+  - name: "ndcs-rigidity project"
+version: "1.0"
+date-released: "2026-12-20"
+license: MIT
+keywords:
+  - covering systems
+  - nearly disjoint covering systems
+  - Erdős problems
+  - computer-assisted proof
+abstract: >-
+  We study a question of Berger, Erdős, Felzenbaum and Fraenkel: can residue classes with
+  distinct moduli cover the integers if pairs of classes meet only when their moduli are
+  coprime? We give a sufficient condition for noncoverage in terms of repeated prime-power
+  extensions of a common factor, and treat systems in which the first six primes occur to
+  exponent at most one using a distortion argument and finite integer computations. In
+  particular, the argument excludes every square-free nearly disjoint cover, including those
+  with least modulus two or three.

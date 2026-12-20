@@ -1,0 +1,21 @@
+{
+  "_note": "Draft for the Hexagon submission API (SubmissionMetadata, openapi 1.13.0-beta). Fields marked TODO must be decided by the submitting contributor. Remove this key before use.",
+  "title": "Exponent compression in nearly disjoint covering systems",
+  "abstract": "We study a question of Berger, Erdős, Felzenbaum and Fraenkel. Can residue classes with distinct moduli cover the integers if pairs of classes meet only when their moduli are coprime? We give a sufficient condition for noncoverage in terms of repeated prime-power extensions of a common factor. A restriction in one Chinese remainder coordinate compresses the exponents at a chosen prime. We then treat systems in which the first six primes occur to exponent at most one, using a distortion argument and finite integer computations. The other prime exponents are unrestricted. In particular, the argument excludes every square-free nearly disjoint cover, including those with least modulus two or three.",
+  "subject": "math.NT",
+  "crossListSubjects": ["math.CO"],
+  "mscCodes": ["11B25", "11A07", "68V05"],
+  "authorshipMode": "TODO: one of mixed | no-human-author-claimed | human",
+  "authors": ["TODO: author objects in citation order (name, ORCID iD)"],
+  "submittingContributorIndex": 0,
+  "humanUnderstanding": "TODO: one of all | some | none (provenance becomes required for some)",
+  "provenance": "TODO if humanUnderstanding is some: describe which parts were checked by a human. Suggested starting text in hexagon/SUBMISSION.md.",
+  "aiSystems": ["TODO: computational tools used, e.g. the language models and Python versions"],
+  "comments": "Computer-assisted proof, not yet independently reviewed. 13 pages. Reproducible certificates (Python standard library) are included under anc/. Code, certificates and a partial Lean 4 formalization: https://github.com/TODO/ndcs-exponent-compression",
+  "tags": ["covering systems", "nearly disjoint covering systems", "Erdős problems", "computer-assisted proof"],
+  "license": "CC BY 4.0",
+  "correctnessConfirmed": "TODO: true only if the contributor reasonably believes the work is correct",
+  "communityInterestConfirmed": "TODO: true",
+  "citationsConfirmed": "TODO: true",
+  "rightsConfirmed": "TODO: true"
+}

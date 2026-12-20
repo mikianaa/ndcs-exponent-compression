@@ -1,0 +1,9 @@
+import NDCS
+
+/-! Prints the axioms used by the main results. Expected: only `propext`, `Classical.choice`
+and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
+
+#print axioms NDCS.classes_meet_iff
+#print axioms NDCS.isND_iff
+#print axioms NDCS.no_squarefree_NDCS
+#print axioms NDCS.squarefree_cover_has_intersection

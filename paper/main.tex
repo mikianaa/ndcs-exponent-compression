@@ -1,0 +1,465 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage{booktabs,tabularx,array,xcolor,fancyhdr,microtype,titlesec}
+\definecolor{ink}{HTML}{132C43}
+\definecolor{sea}{HTML}{006862}
+\definecolor{slate}{HTML}{44596C}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Exponent compression in nearly disjoint covering systems},pdfauthor={ndcs-rigidity project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}Nearly disjoint covering systems}
+\fancyhead[R]{\sffamily\small\color{slate}Preprint v1\quad 20 December 2026}
+\fancyfoot[R]{\sffamily\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\thesection}{.75em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{sea}}{\thesubsection}{.7em}{}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ph}{\varphi}
+\newcommand{\code}[1]{\textsf{#1}}
+\newcommand{\ud}{\mathrm d}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\bfseries\small\color{sea}COMBINATORIAL NUMBER THEORY\hfill PREPRINT\quad v1\par}
+\vspace{11pt}
+{\sffamily\bfseries\fontsize{26}{29}\selectfont\color{ink}Exponent compression in nearly\\disjoint covering systems\par}
+\vspace{8pt}
+{\sffamily\color{slate}ndcs-rigidity project\quad$\cdot$\quad 20 December 2026\quad$\cdot$\quad Computer-assisted proof\par}
+\vspace{8pt}
+{\color{sea}\hrule height .8pt}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+We study a question of Berger, Erd\H{o}s, Felzenbaum and Fraenkel. Can residue classes with distinct moduli cover the integers if pairs of classes meet only when their moduli are coprime? We give a sufficient condition for noncoverage in terms of repeated prime-power extensions of a common factor. A restriction in one Chinese remainder coordinate compresses the exponents at a chosen prime. We then treat systems in which the first six primes occur to exponent at most one, using a distortion argument and finite integer computations. The other prime exponents are unrestricted. In particular, the argument excludes every square-free nearly disjoint cover, including those with least modulus two or three.
+
+\section{An exponent compression criterion}
+Let $D$ be a finite nonempty set of distinct integers greater than one, $L=\lcm(D)$ and $A_d=a_d+d\Z$ for $d\in D$. An assignment is \emph{nearly disjoint} (ND) if
+\[
+   d\ne e,\quad\gcd(d,e)>1 \quad\Longrightarrow\quad A_d\cap A_e=\varnothing.
+\]
+For coprime moduli the Chinese remainder theorem (CRT) forces intersection. An ND covering system (NDCS) is an ND assignment with union $\Z$.
+
+For a prime $p$ put $T_p(d)=d/p^{\max(v_p(d)-1,0)}$ and $T_p(E)=\{T_p(d):d\in E\}$.
+For each $m\ge1$ with $p\nmid m$, list the \emph{positive} exponents $i$ for which $p^im\in E$. Mark all but the smallest on each nonempty list. Define
+\[
+ C_{p,j}(E)=\#\{m:p\nmid m,\ p^jm\in E,\ p^im\in E\text{ for some }1\le i<j\},
+ \qquad c_p(E)=\sum_{j\ge2}p^{1-j}C_{p,j}(E).
+\]
+\begin{theorem}[Exponent compression]\label{criterion}
+For an ordering $\pi_1,\ldots,\pi_6$ of $\mathcal P=\{2,3,5,7,11,13\}$ set $D_0=D$, $D_r=T_{\pi_r}(D_{r-1})$. If some ordering satisfies
+\[
+                     c_{\pi_r}(D_{r-1})<1\qquad(1\le r\le6),
+\]
+then no choice of one class per modulus in $D$ gives an NDCS.
+\end{theorem}
+
+\begin{corollary}[Square-free moduli]\label{sf}
+In any covering of $\Z$ by one class for each of finitely many distinct square-free moduli greater than one, there are distinct $d,e$ with
+\[
+          \gcd(d,e)>1\quad\text{and}\quad a_d\equiv a_e\pmod{\gcd(d,e)}.
+\]
+Equivalently, there is no square-free NDCS.
+\end{corollary}
+
+\begin{proof}
+Every $T_p$ fixes $D$ and every $C_{p,j}(D)$ with $j\ge2$ vanishes. Theorem~\ref{criterion} applies in every order. The CRT translates the failure of ND into the displayed congruence.
+\end{proof}
+
+\section{Restriction to one lift per first digit}\label{sec:compress}
+Berger, Erd\H{o}s, Felzenbaum and Fraenkel \cite{BEFF} asked whether an NDCS with distinct moduli exists. They obtained, in particular, $\omega(L)\ge5$, where $\omega$ counts distinct prime factors. In the square-free setting, Balister, Bollob\'{a}s, Morris, Sahasrabudhe and Tiba \cite{BS} excluded ordinary distinct covers with all moduli odd. Corollary~\ref{sf} identifies a necessary intersection in square-free covers that may use even moduli. The unrestricted NDCS question remains open here.
+
+\begin{lemma}[One prime]\label{compress}
+Suppose $p\mid L$. A prefix of depth $j$ at $p$ means a prescribed residue modulo $p^j$. If every residue modulo $p$ has a lift modulo $p^{v_p(L)}$ avoiding all the prefixes of the marked classes, an NDCS on $D$ induces an NDCS with distinct moduli in a subset of $T_p(D)$. In particular, $c_p(D)<1$ suffices.
+\end{lemma}
+\begin{proof}
+In the CRT product for $\Z/L\Z$, choose one such lift for each first digit and keep the other prime coordinates unchanged. On this restricted product, a class using $p$ either vanishes or specifies precisely one first digit at $p$. All marked classes vanish. At most one positive exponent survives per $m$, and the moduli prime to $p$ are unchanged. Thus there are no duplicate moduli. The restriction preserves coverage. A common point of two surviving classes would lift to a common point of the original classes, and the prime supports of the surviving moduli are unchanged. Hence ND is preserved.
+
+The marked prefixes occupy at most $\sum_{j\ge2}C_{p,j}(D)p^{-j}=c_p(D)/p$ of the coordinate. Each first-digit fibre has measure $1/p$. The strict inequality leaves a lift in every fibre.
+\end{proof}
+
+\begin{theorem}[Six small primes, computer-assisted]\label{thm}
+If $v_p(L)\le1$ for every $p\in\mathcal P$, then no ND assignment on $D$ covers $\Z$. The number and exponents of prime factors larger than $13$ are unrestricted.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{criterion} assuming Theorem~\ref{thm}]
+Suppose an NDCS exists. Let $E_0=D$. At step $r$, the actual surviving set $E_{r-1}$ is contained in $D_{r-1}$. Every marked member of a subset is still marked in the larger set, so for $p=\pi_r$ we have $c_p(E_{r-1})\le c_p(D_{r-1})<1$. Lemma~\ref{compress} produces an NDCS on $E_r\subseteq T_p(E_{r-1})\subseteq D_r$. If $p$ is absent, take $E_r=E_{r-1}$. No compression increases any exponent. After six steps Theorem~\ref{thm} excludes the resulting cover. Sections~\ref{sec:slices}--\ref{sec:cert} prove Theorem~\ref{thm} independently.
+\end{proof}
+
+\paragraph{Order matters.}
+For $D=\{2,3,6,12,18,36\}$ one has $c_2(D)=1$. Starting at $3$ gives $c_3(D)=2/3$, $T_3(D)=\{2,3,6,12\}$ and $c_2(T_3(D))=1/2$. The other four costs vanish. The criterion therefore applies even though $\sum_{d\in D}1/d=7/6$.
+
+At each step it suffices that $C_{p,j}\le p-1$ for all $j\ge2$, by the strict finite geometric sum. Thus pure prime powers are unrestricted if moduli having at least two prime factors remain distinct after all six compressions. In that case marks can only come from $m=1$.
+
+\begin{corollary}\label{siblings}
+In an NDCS of least $L$, if one exists, for every $p^2\mid L$ there are $j\ge2$, distinct $p$-free $m_1,\ldots,m_p$ and positive $i_\ell<j$ such that
+\[
+      p^jm_\ell,\ p^{i_\ell}m_\ell\in D\quad(1\le\ell\le p).
+\]
+The first members occupy all $p$ children of one prefix of depth $j-1$.
+\end{corollary}
+\begin{proof}
+Otherwise consider the marked prefixes. They must cover some first-digit fibre, since a successful restriction would strictly decrease $L$. Take an inclusion-minimal subcover of that fibre and a deepest prefix in it. No shorter prefix can meet its parent without containing that parent and making the deepest prefix redundant. All siblings must therefore occur at this depth. The moduli are distinct and marked, giving the asserted pairs.
+\end{proof}
+
+\section{Two initial restrictions}\label{sec:slices}
+Suppose an NDCS satisfying the exponent bounds of Theorem~\ref{thm} exists. Use the CRT product of prime-power coordinates. Include all primes up to at least $5$ and the largest prime used, introducing missing coordinates with exponent one. If a prime modulus is absent, insert any class modulo that prime and delete all classes contained in it. Every class with a modulus divisible by the new prime is contained or disjoint. The operation preserves coverage and ND. Repeat until each prime modulus is present.
+
+Restrict to the parity not used by the class modulo $2$. A projected odd modulus $d$ can come only from $d$ and $2d$ since $v_2(L)\le1$. Two doubled odd moduli share a prime, since otherwise their even sources, with gcd $2$, would intersect. All odd prime classes remain. Projected classes sharing a prime are still disjoint, including two copies of one modulus. A \emph{support} is the set of prime divisors of a modulus. A singleton support may be a prime power. Call a list centred at $p$ if every support in it contains $p$.
+
+If $3$ is doubled, take the remaining ternary digit. All doubled odd moduli contain $3$. There is one base list of distinct moduli prime to $3$ and at most two extra lists from classes $3d$. The union of the extra supports is an intersecting family, since the ternary digit is fixed.
+
+If $3$ is single, there are two available slices. In a chosen slice use one copy of each $3$-free $d$ as the base list. Write $A$ for second copies of such $d$, $B$ for first copies from $3d$ on that slice, and $C$ for second copies from $3d$ there. Each list has distinct moduli after projection. The supports in $A$ intersect pairwise, as do those in $B\cup C$. Each support in $C$ meets every support in $A$. The last property also holds for the support from $3d$ if there is one copy on each slice, by the doubled odd modulus observation.
+
+\subsection{Choice of slice and case labels}\label{sec:cases}
+Use the following exhaustive routing. An intersecting list with a singleton is centred at that singleton's prime. In what follows, a large centre means a prime at least $11$.
+\begin{enumerate}
+\item If $3$ is doubled and the extras have no singleton, use Section~\ref{sec:lists}. Otherwise all extras share a centre. Use \code{5t}, \code{7f}, or the large-centre bound of Section~\ref{sec:mix}.
+\item Suppose $3$ is single and $A$ has no singleton. If either slice has no singleton in $B$, take it and use Section~\ref{sec:lists}. Otherwise each slice has a unique singleton prime in $B$.
+If the primes coincide at $p=5$ or $7$, the modulus $3p$ is doubled across the slices. Hence $A$ is also centred at $p$. There are at most two copies of $p$ on a slice. Use \code{5f} or \code{7f}.
+If the primes differ, take the larger. In either situation a selected prime at least $11$ gives a large-centre list combined with a list having no singleton. When the larger of two different primes is $7$, two copies of $21$ on the chosen slice force all extras to contain $7$ and give \code{7f}. One copy gives \code{mixed7}.
+\item Suppose $3$ is single and $A$ contains a singleton at $p$. All doubled odd moduli contain $p$. For $p=5$ use Section~\ref{sec:35} before selecting a slice. For $p\ge7$, prefer a slice with no singleton in $B$ if available. Then $A,C$ are centred at $p$ and $B$ has no singleton. Use \code{mixed7} or the large-centre mixture.
+Otherwise, if some slice has a singleton at $r\ne p$ in $B$, take it. Then $C$ uses both $p,r$ and Section~\ref{sec:two} applies.
+In the remaining case both slices have centre $p$ in $B$. Use the large-centre bound or, at $7$, \code{7f}, since each slice has one copy from $21$ and at most three copies of $7$ in total.
+\end{enumerate}
+
+\section{A stagewise comparison with prime powers}\label{sec:compare}
+We use the distortion method of \cite{BD} and the convex comparison of Dai, Li, Li and Yi \cite[Theorem 2.6]{Dai}. We give the form needed here. Start with independent uniform choices from the indicated sets in a few initial coordinates, called the core. Expose the other primes $q$ in increasing order. Retain the original index $k$ with $p_1=2$ and $q=p_k$. At $q$ process all classes with largest noncore prime $q$. Put
+\[
+ P=q-\ind_{q\ge17},\quad 0\le t\le P,\qquad D_q=2P-t,\quad
+ \delta_q=\frac{t}{2P},\quad a_q=\frac{2P}{qD_q}.
+\]
+The integer $t$ is specified in Section~\ref{sec:cert}. Given the past, let $u$ be the fraction of the new coordinate covered at this stage. If $u\le\delta_q$, sample uniformly on the uncovered part. Otherwise put density $1/(1-\delta_q)$ relative to uniform on that part and spread the remaining mass uniformly on the covered part. Past marginals are unchanged. The hit probability is $(u-\delta_q)_+/(1-\delta_q)$ and any depth-$b$ prefix has conditional probability at most $a_q/q^{b-1}$.
+
+First bound $u$ by the sum of $q^{-b}\ind_{E_{m,b}}$ over the classes of modulus $mq^b$, with repetitions counted. Here $E_{m,b}$ specifies the previously exposed coordinates of that class. Apply the comparison below to this weighted sum inside the increasing convex hit function. Only \emph{after} alignment do terms at different $b$ with the same $m$ use identical indicators. Count the resulting eligible $m$ with their list multiplicities by $F$. Each list contributes at most $1/q$ per eligible $m$ for $q<17$ and at most $\sum_{b\ge1}q^{-b}=1/(q-1)$ otherwise. Thus the aligned sum is at most $F/P$. The contribution to a union bound is at most
+\begin{equation}\label{eq:phi}
+ \E\ph_q(F),\qquad \ph_q(x)=\frac{(2x-t)_+}{D_q}.
+\end{equation}
+We add the initial probability covered by classes supported in the core. We do not condition away those points. A total below one rules out coverage.
+
+\subsection{Aligning the previous coordinates}
+Replace each previous prefix indicator at prime $i$ and depth $b$ by $\ind_{X_i\ge b}$ with independent $X_i$ and
+\[
+ \Pr(X_i\ge b)=a_i/i^{b-1}\quad (b\ge1),
+\]
+setting the tail to zero for $i<17$ and $b\ge2$. Use the indicated core probability bounds at core positions. This increases, weakly, the expected positive part of any nonnegative weighted sum of cylinder indicators minus a constant.
+
+Indeed, process coordinates in reverse, fixing earlier coordinates and the independent replacements already made. For $Z=z+\sum_\ell w_\ell I_\ell$ with $w_\ell\ge0$ and $\Pr(I_\ell=1)\le u_\ell$, any event $E$ satisfies
+\[
+ \E[(Z-c)\ind_E]\le(z-c)\Pr(E)+\sum_\ell w_\ell\min\{\Pr(E),u_\ell\}.
+\]
+The left side is maximized by $\{Z>c\}$. The right side at a given event probability is attained with a common uniform variable $V$, indicators $\ind_{V\le u_\ell}$, and $E=\{V\le\Pr(E)\}$. This proves the claim and hence the comparison for~\eqref{eq:phi}.
+
+\subsection{Dyadic majorization}
+After completing the allowed exponents for each permitted support, a previous prime gives $X_i$ positive choices, or $1+X_i$ including omission. Counts are separately affine and increasing in the $X_i$, so the positive part is separately convex. Round $1+X_i$ to the adjacent powers of two preserving its conditional mean. Enlarge the result to $2^{Y_i}$, independently, using $Y_i=X_i$ for $i<17$ and otherwise
+\begin{equation}\label{eq:y}
+ \Pr(Y_i\ge1)=a_i,\qquad
+ \Pr(Y_i\ge r)=\frac{a_i}{2(i-1)}i^{-2(r-2)}\quad(r\ge2).
+\end{equation}
+Indeed, the rounded tail at $2^r$, $r\ge2$, is bounded by
+\[
+ 2^{1-r}\E(1+X_i-2^{r-1})_+
+   =\frac{a_i i^{2-2^{r-1}}}{2^{r-1}(i-1)}
+   \le\Pr(Y_i\ge r).
+\]
+The probability of reaching two is unchanged. Write $I_i=\ind_{Y_i\ge1}$ and $J'=\sum_iY_i$ over previous ordinary positions. A full base list allows $2^{J'}$ terms. A selected prime gives $2^{Y_i}-1$ positive choices.
+
+\section{Bounds using initial coordinates}\label{sec:grid}
+For a small centre, normalize the specified number of copies of its prime modulus by adding unused digits and deleting contained classes. This preserves ND and coverage without increasing other multiplicities. This is done after routing and never to change the special cases in Section~\ref{sec:35}. Avoid these prime classes at the outset. With $r_i$ remaining digits use independent core indicators of probabilities $1/r_i$. For each nonempty core part $S$ let $m_S$ bound its multiplicity for any remaining factor. The empty part has multiplicity one. Set
+\[
+ z_S=m_S\prod_{i\in S}I_i,\qquad H=1+\sum_S z_S .
+\]
+The unrestricted count at a stage is $H2^{J'}$. Initial core-only classes remaining on this grid cost at most their number divided by $\prod_i r_i$.
+
+For fixed $S$, count the distinct outside primes $q$ for which a modulus with exactly that core part and outside factor $q^b$ occurs. Two different outside primes force different tuples of core digits by ND. Thus the count is at most $\prod_{i\in S}r_i$, sometimes less. Denote a bound by $c_S$. For the parts where a cap is used, put $R=\sum z_S$, summing only capped parts, and $M=H2^{J'}-R$. Start with $\ph_q(M)$. If a capped part is present at this stage, add
+\begin{equation}\label{eq:cap}
+ \frac{z_S}{R}\big(\ph_q(M+R)-\ph_q(M)\big),
+\end{equation}
+with zero contribution for $R=0$. Convexity bounds the intermediate value by this chord. After taking expectations add only the $c_S$ largest increments for each part across stages.
+
+\subsection{One small centre}
+The table gives the centre $p$, multiplicity $m$ for moduli containing it, number $n$ of copies of $p$ after normalization, remaining digits $r$, omitted ordinary positions, cap and schedule. A dash means no cap. In \code{7n}, the coordinate $5$ has already been removed. The auxiliary \code{7m} is explained in Section~\ref{sec:mix}.
+\begin{center}\small
+\begin{tabular}{lrrrrcll}
+\toprule
+Case&$p$&$m$&$n$&$r$&Omit&Cap used&Schedule\\\midrule
+5t&5&3&3&2&5&2&plain\\
+5f&5&4&2&3&5&2 or saturated 3&5f\\
+7f&7&4&3&4&7&3 or saturated 4&7f\\
+7n&7&4&4&3&5,7&---&plain\\
+7m&7&4&1&6&7&4 or saturated 5&ns\\
+\bottomrule
+\end{tabular}
+\end{center}
+In a saturated case the set $Q$ of outside primes using a pair $pq^b$ fills all available digits of the actual centre. Every remaining modulus $pd$ must then have $d$ divisible by a member of $Q$. Indeed, a class using the same digit as $pq^b$ would otherwise meet it.
+
+For $q\notin Q$, conditional on centre success let $i$ count previous binary successes in $Q$ and $j$ those outside it. Relative to the full count deduct at least
+\begin{equation}\label{eq:sat}
+ \frac{\min\{(2(1+m)2^{i+j}-t)_+,\,2m2^j\}}{D_q}.
+\end{equation}
+All $2^j$ outside-only selections are forbidden in the centred part. Extra exponent choices increase both the full and the forbidden counts. At fixed $i+j$ this deduction decreases when a success moves into $Q$. For each stage minimize the expected deduction by putting the $|Q|$ most probable previous positions in $Q$, or all positions if fewer. This follows by conditioning on all but two positions and exchanging the outcomes with exactly one success. The calculation checks that the first $|Q|$ positions suffice. Leave the largest $|Q|$ deductions unapplied to allow for the stages $q\in Q$.
+
+\subsection{Two different centres}\label{sec:two}
+For the two individual core parts and their union, the multiplicities are $(2,2,4)$. Avoid two copies of each small centre. Charge four classes on the two-prime core. The table uses the plain schedule. If an actual core position is not omitted, use an additional independent ordinary coordinate there. The extra stage costs and extra allowed choices only increase the bound.
+\begin{center}\small
+\begin{tabular}{lllll}
+\toprule
+Case&Centres&Lower bounds on $r_i$&Omit&Caps\\\midrule
+57&$5,7$&$3,5$&$5,7$&$3,5,15$\\
+511&$5,11$&$3,9$&$5,11$&---\\
+5g&$5,13$&$3,11$&$5$&first part 3\\
+7g&$7,11$ or $7,13$&$5,9$&$7$&---\\
+gg&$11,13$&$9,11$&none&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a centre $p\ge17$, remove all pure powers there, costing at most $2/(p-1)$ of the coordinate before restricting. Under uniform sampling of what remains, a depth-$j$ prefix has mass at most $1/((p-3)p^{j-1})$. Use $r=14$ and dominate the positive choice count on success by $1+G$, with $\Pr(G\ge j)=17^{-j}$ for $j\ge0$. Then $1+2X_p\le3\cdot2^G$ on this coupling. For $b$ such centres the initial contribution is at most $4(17/16)^b/(r_1r_2)$. Use $(3,14),(5,14),(9,14),(14,14)$, omitting only $5$ or $7$ in the first two cases respectively. There are no caps.
+
+\subsection{A single 3 and doubled 5 on the odd side}\label{sec:35}
+All doubled moduli contain $5$. The remaining $3,5$ grid has sizes $2,3$. Use parts $3,5,15$ in that order. Let $a,b,c$ count outside primes occurring alone with those parts.
+
+\paragraph{No class modulo 15.}
+The multiplicities are $(1,2,2)$. If $3q^e$ and $15r^f$ share the ternary digit then $q=r$. Hence $c\le a+3(2-a)$. Likewise $c\le b+2(3-b)$. According as $c$ equals $6,5,4,3$ or is at most $2$, use schedule \code{ab} and the following caps for \code{35a0} through \code{35a4}.
+\[
+ (0,0,6),\quad (0,1,5),\quad (1,2,4),\quad (1,3,3),\quad (2,3,2).
+\]
+
+\paragraph{Exactly one class modulo 15 at some quinary digit.}
+Fix this digit and the other available ternary digit. A class using $5$ but not $3$ cannot remain, by ND with that class modulo $15$. Beyond the base there is at most one list from $3d$ and two from $15d$. Their supports intersect pairwise since their ternary digits coincide and any common quinary digit is fixed as well. All remaining primes are at least $7$. Use Section~\ref{sec:lists} with a dummy $5$ if there is no singleton. Otherwise use \code{7n} or a large centre.
+
+\paragraph{Two classes modulo 15 at the same quinary digit.}
+They occupy both ternary digits. No part $3$ alone can occur. Use $(0,2,2)$ and schedule \code{c}. Now $b\le2$ and $c\le b+2(2-b)$. For $b=0,1$ use caps $(b,c)\le(0,4),(1,3)$ respectively and charge $2/6$ initially. For $b=2$, discard the occupied quinary digit, giving grid sizes $(2,2)$, zero initial charge and caps $(2,2)$. The cases are labelled \code{35c0}, \code{35c1} and \code{35c2}. All grids in this subsection omit ordinary position $5$.
+
+\section{Intersecting lists without singletons}\label{sec:lists}
+Let $M$ be the base count after comparison. Pad to three extra lists by empty lists, and denote their counts by $b_1,b_2,b_3$. Convexity gives
+\[
+ \ph_q(M+b_1+b_2+b_3)\le \tfrac13\sum_{h=1}^3\ph_q(M+3b_h).
+\]
+Bound a single intersecting extra list with coefficient three. The schedule \code{ns} is common to all the resulting sums. In each list a given modulus occurs at most once.
+
+Every intersecting family without singletons lies in one of the following families. In all rows supports have size at least two. Choose roles once for the whole list.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Rule&Designated primes&Permitted supports\\\midrule
+rank4&none&Size at least four.\\
+triple&three leaves&Size at least three and meeting the leaves.\\
+pair&two leaves&The leaf pair, or size at least three meeting the leaves.\\
+fork&centre and two leaves&A centre--leaf pair, or size at least three containing the centre or both leaves.\\
+triangle&three leaves&Containing at least two leaves.\\
+star&centre and three leaves&Containing the centre or all three leaves.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+With no pair, take a triple if one exists. One or two distinct pairs give the pair and fork rules. Three or more pairwise intersecting pairs form a triangle or have a common centre. In the latter case any support avoiding the centre must contain three specified neighbours.
+
+\subsection{Maximizing the binary costs}
+First replace $Y_i$ by $I_i$. Suppose previous successes include $j$ ordinary primes, $c$ centres and $b$ leaves. Write $(x,y)=(1,0),(0,1),(0,0)$ for the current role of centre, leaf or ordinary prime. Let $R(u,v,w)$ indicate the permitted supports with $u$ centres, $v$ leaves and size $w$. The count is
+\[
+ 2^{j+c+b}+3\sum_{u=0}^c\sum_{v=0}^b\sum_{i=0}^j
+ \binom{b}{v}\binom{j}{i}R(u+x,v+y,1+u+v+i).
+\]
+At most one centre is allowed. For a star centred at $5$ or $7$, the base prime class leaves at most four or six distinct primes paired with it. Count only stages after the centre against this cap. On a stage with the pair absent subtract $4c$ from the displayed count, removing even the base pair.
+
+For each rule store the maximum cumulative cost by the numbers of centres and leaves assigned so far (successful or otherwise), and the number of pair slots used. Initialize the empty state with zero. Try all allowed current roles and, when capped after the centre, both presence and absence of the pair. Add the expectation of~\eqref{eq:phi} at the displayed count with the indicated subtraction. Keep the largest total per state. Maximize over all terminal states, allowing unassigned roles beyond the finite calculation.
+
+Here is how to bound the expectation at a fixed transition. Changing an ordinary success into a designated success cannot reduce the number of permissible subsets. Replacing a successful leaf by a successful centre when interchanging their roles cannot reduce it either, by the table. This latter interchange is not used for a fixed small centre with a pair subtraction. Comparing the two outcomes with one success allows the largest probabilities to be assigned to the most influential past roles. Put the centre first and the leaves at the next available positions. For a star handle centres $5$, $7$, and at least $11$ separately. Keep the first two fixed, and move any past centre in the last group to $11$, filling leaves from the earliest remaining positions. These placements respect the constraint that a large centre cannot precede $11$. The calculation checks that the first four probabilities decrease and dominate all later ones. The role exchange is only an upper bound for a single transition.
+
+\subsection{Restoring higher exponents}
+Put $T=\sum I_i$. A full list allowing four copies except at a singleton has envelope $G_0(j)=4\cdot2^j-3$. If no extra pair can occur use $G_1(j)=G_0(j)-3j$. The number of positive choices at each position is $2^{Y_i}-1\ge Y_i$. Add at each stage
+\begin{equation}\label{eq:extra}
+ \Delta_\ell=\E\big[\ph_q(G_\ell(J'))-\ph_q(G_\ell(T))\big]
+\end{equation}
+to the binary estimate. Completing the supports increases both the binary count and the increase due to higher exponents. For $G_1$ the actual number of positive choices increases by at least $Y_i-I_i$. Thus the envelope also dominates this increment. Convexity and monotonicity justify~\eqref{eq:extra}.
+
+For rank4 and triple use $\Delta_1$. For pair use it with one extra allowance $\max_q(\Delta_0-\Delta_1)$, since the unique pair completes at most once. For fork and triangle use $\Delta_0$. For star use $\Delta_0$ except that, for centre $5$ with $I_5=0$, no extra pair can occur. Subtract $3/4$ of $\Delta_0-\Delta_1$ evaluated with position $5$ omitted at stages after $5$.
+
+For rank4, triple and pair, a base pair $5q^e$ is possible at at most four stages after $5$. Else, when $I_5=1$, removing that base term saves at least the difference based on the base count alone. With $j$ binary successes other than $5$, deduct
+\[
+     \frac{\E\min\{2,(4\cdot2^j-t)_+\}}{4D_q}
+\]
+at all but the four largest such values. Evaluate this deduction before moving roles. If the whole position $5$ is a dummy, complete a base list with a prime $5$ and no such pairs, which still gives the same valid upper bound.
+
+\section{Large centres and mixtures}\label{sec:mix}
+A tripled list centred at $p\ge11$ may contain singleton supports. Before the centre use $2^{J'}$, at the centre use $4\cdot2^{J'}$, and afterwards count $J'$ without the centre and multiply $2^{J'}$ by $1+4X_p$. For $p=11,13$ exchange the centre into position $11$ at subsequent stages by the binary comparison above. For $p\ge17$, schedule \code{ns} gives $a_p\le1/14$. Dominate the multiplier by an independent factor equal to $1$ with probability $13/14$ and $5\cdot2^G$ otherwise, with the geometric tail from Section~\ref{sec:two}. Add an ordinary coordinate at the old position. Keep the best sums before and after passing the centre, taking the maximum of starting now and continuing a previously started centre. Include the option that the centre lies beyond the finite calculation. For the tail use the original bound of four copies. For a mixture with singleton-free lists use the same convex average as in Section~\ref{sec:lists}.
+
+In \code{mixed7} there is exactly one extra class modulo $7$. Charge it separately by the Lipschitz bound $2/D_7=1/6$. Two of the remaining lists are centred at $7$ without a singleton, one is singleton-free. At most five outside primes can appear in pairs $7q^e$, since the actual system has two classes modulo $7$. An absent pair is removed from the base as well.
+
+For the two centred lists use the tripled estimate \code{7m} with core success probability $1/6$. Exchanging $5$ and $7$ preserves their combined cost. When the pair is allowed, the ordinary order gives zero at $5$ and $(1/4)(4/6)$ at $7$. The core order gives $(1/6)(4/4)$ at $5$. Both are zero if the pair is absent. The subsequent distributions agree. Use a cap of four unless five outside primes actually occur. In that case the five digits available in the original system are saturated, so use~\eqref{eq:sat} with $|Q|=5$ while retaining probability $1/6$. In the notation of the verification tables the total is at most
+\[
+ \frac16+\frac{2\max(U_{\rm 7m},U_{\rm 7m\_sat})+\max U_{\rm list}}3 .
+\]
+
+\section{Finite sums, continuation and certificate}\label{sec:cert}
+Use $N=2500$, $J=200000$ and original prime indices. The default threshold is the smaller of $P$ and the entry below, or $P$ off the displayed ranges.
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+$k$&3--4&5--8&9--12&13--20&21--33\\
+$t$&2&8&16&32&64\\\midrule
+$k$&34--56&57--96&98--166&173--292&310--500\\
+$t$&128&256&512&1024&2048\\\bottomrule
+\end{tabular}
+\end{center}
+The following prefixes replace the default starting at $k=3$, still capped at $P$. Here $v^{[r]}$ means $r$ repetitions, and plain has no prefix.
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+ns&$2,2,4,4,4,6,8,10,12,14,18,22$\\
+5f&$2,2,4,4,10,8,12,12,13,13,16,32^{[8]},33^{[2]},72^{[13]}$\\
+7f&$2,2,4,8,10,8,12,12,13,16,16,16,32^{[7]},33^{[2]},72^{[13]}$\\
+ab&$2,4,6,6,8,8,12,14,14,15,20,20,21,30,38,38,38,38,39,44,44,44,62,62,63,86^{[7]}$\\
+c&$2,2,6,4,8,10,12,12,13,20,20,20,32^{[4]},33^{[2]},44^{[3]},64,72^{[8]}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Continuation past the finite optimization}
+After $N$ include all ordinary positions from $5$ in the past product, even those omitted earlier, independently of the core. Bound the input by $h2^{J'}$ with $h=4$ for the lists or the core multiplier for the grids. For $N<k\le J$ we have $t=D_q=q-1$. Starting at zero terminal cost compute backwards
+\[
+ F_k(x)=\ph_q(x)+\E F_{k+1}(x2^{Y_q}).
+\]
+Tabulate $x=2^j$ for $0\le j\le24$. At $j\ge24$ use the proportional bound replacing $(2x-t)_+$ by $2x$ at every subsequent step. Between grid points interpolate by the chord of the true convex cost using the upper endpoints. For $f_j$ the next table at $2^j$, the expectation uses
+\[
+ f_j+\frac2q\left(f_{j+1}-f_j+
+ \frac{1}{2(q-1)}\sum_{\ell\ge0}q^{-2\ell}(f_{j+2+\ell}-f_{j+1+\ell})\right).
+\]
+The sum at $j=23$ is $f_{24}/(1-2/q^2)$. For smaller $j$ take one backward step at a time.
+
+Let $M_3(k)=\E 8^{\sum_{s=3}^k Y_{p_s}}$. From~\eqref{eq:y}, for $z=2,8$,
+\[
+ \E z^{Y_q}=1+(z-1)a_q\left(1+\frac{z}{2(q-1)(1-z/q^2)}\right),
+\]
+with the parenthesis replaced by one for $q<17$. For $k>J$, Dusart \cite[Proposition 6.7]{Dus} gives $p_k>12k$, using
+$\log k+\log\log k-1+(\log\log k-2.1)/\log k>12$.
+Then the third moment grows by a factor at most $1+15/q$ and $M_3(k-1)\le M_3(J)(k/J)^{15/12}$. Maximizing $\ph_q(x)/x^3$ gives the bound $32/(27(q-1)^3)$. With $q/(q-1)<101/100$, summing by the integral from $J$ to infinity gives
+\[
+ \sum_{k>J}\E\ph_{p_k}\left(h2^{\sum_{s=3}^{k-1}Y_{p_s}}\right)
+ \le\frac{32(101/100)^3}{27\cdot12^2(24-15)}\frac{h^3 M_3(J)}{J^2}
+ <\frac{h^3 M_3(J)}{1000J^2}.
+\]
+Each independent factor $2^G$ attached to $h$ contributes $16/9$ to its third moment.
+
+\subsection{Integer arithmetic}
+The primary calculation uses scale $10^{42}$ and rounds positive costs upwards and deductions downwards. For example, for input masses $u_j$ at an ordinary prime $q\ge17$, put $c=2(q-1)$ and
+\[
+ T_j=cu_j+\sum_{\ell\ge0}q^{-2\ell}u_{j-1-\ell},\qquad
+ u'_j=u_j+a_q(T_{j-1}-T_j)/c
+\]
+with negative indices zero. The exact convolution has nonnegative coefficients. Starting at upper masses, round $T_{j-1}$ up and $T_j$ down on the same input for this output. Use a direct lower convolution for deductions. In the backwards table, evaluate the signed differences on the same next table. The expectation has nonnegative coefficients and rounding the remaining geometric tails upwards gives an upper bound.
+
+Retain states $j<L_0=45$. Increments are nonnegative. For a lost state use $\E[2^j\ind_{j\ge L_0}]\le\E[8^j]/4^{L_0}$. When only ordinary binary successes are truncated the total is at least as large. The linear cost per stage of all omitted positive terms is bounded by $96M_3(J)/4^{L_0}$. Indeed $2/D_q\le1$, the core factor costs at most $9(16/9)^2<29$ in this estimate, the binary term, full correction and conditional binary correction each cost at most four, and the large-centre factor costs at most $5(16/9)<9$. Dropping a deduction only weakens the bound. This estimate includes paths truncated at $N$ before continuation. The code checks $96JM_3(J)<10^{-9}4^{L_0}$ and adds $10^{-9}$ to each basic bound. The moment beyond $J$ is untruncated.
+
+\clearpage
+\subsection{Results and verification status}
+All 36 computed entries are less than $0.999$. The table reports group maxima rounded upwards to nine decimal places. The largest entry occurs in the nonsaturated \code{7f} case. The auxiliary \code{7m} bounds enter \code{mixed7}.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Group&Upper bound\\\midrule
+One small centre, including saturation&0.998817789\\
+Two small centres&0.918738716\\
+Two centres, at least one at least $17$&0.957978019\\
+The $3,5$ grids&0.996156290\\
+Lists without singleton supports&0.997181286\\
+One centre at least $11$&0.969794629\\
+Mixed case at $7$&0.985038742\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every case of Section~\ref{sec:cases} the sum is strictly below one on a selected slice. A covering would have probability one under every measure on that slice. This contradiction proves Theorem~\ref{thm}, and hence Theorem~\ref{criterion} and Corollary~\ref{sf}, subject to the finite computations. The margin concerns a distorted probability and gives no uniform numerical lower bound here on the natural density of the uncovered set.
+
+The companion programs \code{verify\_general.py} and \code{audit\_general.py} require Python 3.12 with assertions enabled. The second computation uses scale $2^{168}$, cutoff $43$ and slack $10^{-8}$, a different sieve, direct convolution and a first-moment continuation with a lower correction. It checks all 36 values to within $10^{-6}$. The two programs share the case logic, so the cross-check concerns the numerical estimates.
+
+Run \code{python experiments/reproduce.py} in the paper directory to recompute both tables in a temporary directory. The script checks all scaled integers against the accompanying JSON files. It also tests the compression example, including every order of the six primes. These finite examples illustrate the restriction argument. The proof of Lemma~\ref{compress} holds for arbitrary finite sets without enumeration.
+
+\section{Future research}\label{sec:future}
+\subsection{Two routes from the questions of Erd\H{o}s and Graham}
+The questions on pp.~27--28 of Erd\H{o}s and Graham \cite{EG}, now known as problems 204 and 278, suggest two ways to study the question of \cite{BEFF}. One prescribes all nonunit divisors of a number. The other asks for the optimal density for a fixed list of moduli. The connection here is mathematical. We do not infer a direct line of citations from \cite{BEFF} to subsequent work.
+
+Adenwalla \cite{Ad} excluded a cover for the full divisor family and derived an inclusion--exclusion formula for coprime-disjoint assignments. Jia, Li and Liu \cite{JLL} characterized realizability for that family. Fang \cite{Fang,Fang2} treats divisor-closed families and uses the term \emph{exclusive}. An earlier GitHub report merged on 20 September 2026 \cite{Omega} treats the following weaker hypothesis. Its \href{https://github.com/the-omega-institute/trureturing-experiments/blob/80d407671ff57ec39cec5e7244b2fee1df2059c3/docs/reports/erdos7-odd-covering/profile-notes/arithmetic/350-399/387-cyclic-crt-prime-capacity-and-forced-crowded-stars.md}{October archive} traces the cyclic support argument to \cite[Section 3, equation (13)]{JLL}.
+
+Join primes $p,q$ when $pq$ divides a member of $D$. Write $g_p$ for degree and $\epsilon_p=\ind_{p^2\mid L}$. Let $K(D)$ consist of the primes dividing $L$, their squares dividing $L$, and the products for all edges. The report proves that
+\[
+       g_p+\epsilon_p\le p-1\quad\text{for every }p\mid L
+\]
+excludes coverage under any assignment. When $K(D)\subseteq D$ this condition is also necessary for ND feasibility, since the labels $p$, the relevant $p^2$, and the incident $pq$ require distinct first digits at $p$. Thus every NDCS must have a prime violating this bound, and at that prime at least one of those labels must be missing. It remains to determine whether such a prime can always be chosen among the primes whose squares divide $L$ in Corollary~\ref{siblings}.
+
+\subsection{A test using ordinary covers}
+On the \emph{moduli}, join $d,e$ when $\gcd(d,e)>1$. Denote this second graph by $\Gamma$. Put
+\[
+ Q(S)=\sum_{\substack{I\subseteq S\\ I\ \mathrm{independent\ in}\ \Gamma}}
+       (-1)^{|I|}\prod_{d\in I}d^{-1}.
+\]
+An ND assignment on $D$ has uncovered density $Q(S)$ on every subfamily $S$, by inclusion--exclusion. For such $D$ the maximum covered density over all choices is $1-Q(D)$ by the Shearer comparison \cite{She,SS,Sch}. Equality conditions for exclusive events \cite[Lemma 29]{HLLWX} also clarify the distinction between minimal assignments and irreducible covering sets studied in \cite{Ben}.
+
+\begin{corollary}\label{rigid}
+If an NDCS is inclusion-minimal, no proper subset of its moduli can cover even after residues are reassigned. Every covering assignment on its moduli is ND.
+\end{corollary}
+\begin{proof}
+We give a ratio argument specialized to this setting. For any alternative assignment let $P(S)$ be the probability of avoiding its classes in $S$. We have $Q(D)=0$ and $Q(S)>0$ for $S\subsetneq D$ by minimality. For $v\in S$ set $T=S\setminus\{v\}$ and $U=T\setminus N_\Gamma(v)$. Joint independence from all the non-neighbours gives
+\[
+ P(S)\ge P(T)-P(U)/v,\qquad Q(S)=Q(T)-Q(U)/v .
+\]
+Inducting on $|S|$ shows that $\rho(S)=P(S)/Q(S)$ is increasing under inclusion on proper subsets. Indeed $\rho(T)\ge\rho(U)$ gives $P(S)\ge \rho(T) Q(S)$. This proves the first assertion.
+
+The graph $\Gamma$ is connected, since otherwise uncovered points in its proper components combine by CRT. Suppose $P(D)=0$. Let $m$ be the largest ratio among proper subsets and choose a smallest set $S$ attaining $m$. If $S$ is nonempty it has an edge to some $v\notin S$. Apply the recurrence to $S\cup\{v\}$. This set is either proper with ratio $m$, or is all of $D$ with both avoidance probabilities zero. In either case equality forces $\rho(S\setminus N_\Gamma(v))=\rho(S)$, contradicting minimality. Thus $m=\rho(\varnothing)=1$. All proper ratios equal one. Every adjacent pair therefore has intersection probability zero by the pair formula, also when the pair is all of $D$. Finite periodicity turns probability zero into emptiness.
+\end{proof}
+
+Consequently, on an irreducible covering set, exhibiting one cover with an avoidable intersection rules out every ND cover on that set. This suggests searching the irreducible sets directly, keeping the option to reassign residues separate from deletion in a fixed assignment.
+
+\subsection{Allowing a square at 13}
+Allowing arbitrary powers already from $13$ in the same comparison gives upper bounds $1.047291944$, $1.044733563$ and $1.044579395$ for the nonsaturated \code{7f}, \code{35a3} and \code{35c2} cases respectively. These three diagnostic runs say only that the chosen estimates no longer suffice. A concrete next test is to retain the second digit at $13$ until the pair slots have been assigned, and to check the resulting comparison before optimizing thresholds. Another is to formalize Lemma~\ref{compress} independently of the numerical estimates.
+
+\paragraph{Provenance.}
+AI assistance was used extensively in developing the arguments, writing the verification programs, checking calculations and preparing the manuscript. The case analysis and its translation into the computation require independent review. No full formal verification or priority claim is made.
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{BEFF} Marc A. Berger, Paul Erd\H{o}s, Alexander Felzenbaum and Aviezri S. Fraenkel. \href{https://www.renyi.hu/~p_erdos/1988-18.pdf}{\emph{Nearly disjoint covering systems}}. Ars Combinatoria 25B, 231--246, 1988.
+
+\bibitem{BS} Paul Balister, B\'{e}la Bollob\'{a}s, Robert Morris, Julian Sahasrabudhe and Marius Tiba. \href{https://doi.org/10.2140/ant.2021.15.609}{\emph{The Erd\H{o}s--Selfridge problem with square-free moduli}}. Algebra \& Number Theory 15, 609--626, 2021.
+
+\bibitem{BD} Paul Balister, B\'{e}la Bollob\'{a}s, Robert Morris, Julian Sahasrabudhe and Marius Tiba. \href{https://doi.org/10.1007/s00222-021-01087-5}{\emph{On the Erd\H{o}s covering problem: the density of the uncovered set}}. Inventiones Mathematicae 228, 377--414, 2022.
+
+\bibitem{Dai} Xiangjun Dai, Huixi Li, Junfeng Li and Shaoyun Yi. \href{https://arxiv.org/abs/2611.15110v1}{\emph{On the moduli of distinct covering systems}}. arXiv:2611.15110v1, Theorems 1.3(ii), 2.6 and Section 6.2, 2026.
+
+\bibitem{Dus} Pierre Dusart. \href{https://arxiv.org/abs/1002.0442}{\emph{Estimates of Some Functions Over Primes without R.H.}}. arXiv:1002.0442, Proposition 6.7, 2010.
+
+\bibitem{EG} Paul Erd\H{o}s and Ronald L. Graham. \href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=23}{\emph{Old and New Problems and Results in Combinatorial Number Theory}}. Monographies de L'Enseignement Math\'{e}matique 28, Geneva, pp. 27--28, 1980.
+
+\bibitem{Ad} Sarosh Adenwalla. \href{https://math.colgate.edu/~integers/aa52/aa52.pdf}{\emph{A Question of Erd\H{o}s and Graham on Covering Systems}}. Integers 26, A52. Preprint arXiv:2501.15170 (2025), 2026.
+
+\bibitem{JLL} Zhengkun Jia, Huixi Li and Yushuo Liu. \href{https://arxiv.org/abs/2504.09579v3}{\emph{Resolving Adenwalla's conjecture related to a question of Erd\H{o}s and Graham about covering systems}}. arXiv:2504.09579v3, 2025.
+
+\bibitem{Fang} Chengyi Fang. \href{https://hexagonmath.org/2611.01337v1}{\emph{Exact covering deficits and exclusive residue classes for divisor families}}. Hexagon 2611.01337v1, 29 November 2026, Section 4.
+
+\bibitem{Fang2} Chengyi Fang. \href{https://doi.org/10.5281/zenodo.24990628}{\emph{Exact covering deficits and exclusive residue classes for divisor families}}. MathLab, release divisor-coverings-v2.0.1, December 2026.
+
+\bibitem{Omega} The Omega Institute (trureturing project). \href{https://github.com/the-omega-institute/trureturing/blob/8a4bb8108625ba02b125a09f8f4fd9c9eaeb0c51/docs/reports/erdos7-odd-covering/profile-notes/arithmetic/387-cyclic-crt-prime-capacity-and-forced-crowded-stars.md}{\emph{Cyclic CRT witnesses and local prime-capacity noncoverage}}. Research report 387, PR 9009, merged 20 September 2026. Equations CC3, CC13, CC15. \href{https://github.com/the-omega-institute/trureturing/pull/9009}{Merge record}.
+
+\bibitem{She} James B. Shearer. \href{https://doi.org/10.1007/BF02579368}{\emph{On a problem of Spencer}}. Combinatorica 5, 241--245, 1985.
+
+\bibitem{SS} Alexander D. Scott and Alan D. Sokal. \href{https://arxiv.org/abs/cond-mat/0309352v2}{\emph{The repulsive lattice gas, the independent-set polynomial, and the Lov\'{a}sz local lemma}}. arXiv:cond-mat/0309352v2, 2004.
+
+\bibitem{Sch} Michael Schroeder. \href{https://doi.org/10.5281/zenodo.22874487}{\emph{Erd\H{o}s Problem 278: Formulas and Complexity of Maximum Covered Density}}. Preprint v1, 22 September 2026, Theorem 3.3.
+
+\bibitem{HLLWX} Kun He, Liang Li, Xingwu Liu, Yuyi Wang and Mingji Xia. \href{https://arxiv.org/abs/1709.05143}{\emph{Variable Version Lov\'{a}sz Local Lemma: Beyond Shearer's Bound}}. arXiv:1709.05143, Lemma 29, 2017.
+
+\bibitem{Ben} M\'{a}t\'{e} Benyovszky. \href{https://doi.org/10.5281/zenodo.25344241}{\emph{Moduli of minimal covering systems need not form irreducible covering sets: the threshold is eleven moduli}}. Preprint v2, 17 December 2026.
+\end{thebibliography}
+}
+\end{document}

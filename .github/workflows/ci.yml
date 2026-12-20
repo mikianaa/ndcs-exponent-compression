@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  reproduce:
+    name: Reproduce the certificates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute all bounds and compare with the stored certificates
+        working-directory: verification
+        run: python experiments/reproduce.py
+
+  lean:
+    name: Build the Lean formalization
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
+      - name: Check that no axioms beyond the standard ones are used
+        working-directory: lean
+        run: lake env lean scripts/CheckAxioms.lean
+
+  paper:
+    name: Compile the paper with pdfLaTeX
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: paper
+          latexmk_use_lualatex: false
