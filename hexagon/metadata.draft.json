@@ -11,7 +11,7 @@
   "humanUnderstanding": "TODO: one of all | some | none (provenance becomes required for some)",
   "provenance": "TODO if humanUnderstanding is some: describe which parts were checked by a human. Suggested starting text in hexagon/SUBMISSION.md.",
   "aiSystems": [{"name": "OpenAI Codex Astra 6.3", "role": "produced all proofs, verification programs and the manuscript"}, {"name": "Claude (Anthropic)", "role": "Lean 4 formalization and repository preparation"}],
-  "comments": "Computer-assisted proof, not yet independently reviewed. 13 pages. Reproducible certificates (Python standard library) are included under anc/. Code, certificates and a partial Lean 4 formalization: https://github.com/TODO/ndcs-exponent-compression",
+  "comments": "Computer-assisted proof, not yet independently reviewed. 13 pages. Reproducible certificates (Python standard library) are included under anc/. Code, certificates and a partial Lean 4 formalization: https://github.com/mikianaa/ndcs-exponent-compression",
   "tags": ["covering systems", "nearly disjoint covering systems", "Erdős problems", "computer-assisted proof"],
   "license": "CC BY 4.0",
   "correctnessConfirmed": "TODO: true only if the contributor reasonably believes the work is correct",

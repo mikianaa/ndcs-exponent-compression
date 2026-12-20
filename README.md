@@ -49,7 +49,9 @@ The Lean 4 project in [`lean/`](lean/) uses Mathlib. Build it with `lake build` 
 | Two classes meet iff residues agree modulo the gcd | Proved |
 | ND restated as incongruence modulo the gcd | Proved |
 | Corollary 2 from Theorem 4 | Proved, with Theorem 4 as an explicit hypothesis |
-| Lemma 3 and Theorem 1 | Not yet formalized |
+| Lemma 3, restriction to one lift per first digit | Proved (`NDCS.compression`) |
+| Lemma 3, the sufficient condition `c_p(D) < 1` for the lifts | Not yet formalized |
+| Theorem 1 from Lemma 3 and Theorem 4 | Not yet formalized |
 | Theorem 4: case analysis, distortion comparison, certified sums | Not formalized |
 
 No statement of the paper is assumed as an `axiom`. Theorem 4 appears only as a named hypothesis `SixPrimeTheorem` in the statements that depend on it.
