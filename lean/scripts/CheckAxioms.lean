@@ -15,3 +15,4 @@ and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
 #print axioms NDCS.insert_prime_classes
 #print axioms NDCS.parity_restriction
 #print axioms NDCS.fibre_restriction
+#print axioms NDCS.doubled_contain_three

@@ -408,4 +408,19 @@ theorem fibre_restriction {ι : Type*} (I : Finset ι) (n : ι → ℕ) (b : ι 
       (by rw [hg]; exact hbi.trans hbj.symm)
     exact hND i hiI j hjI hij (by rw [hg]; exact hp.one_lt) x hx
 
+/-- **If 3 is doubled** (paper, Section 3): when `6` is a modulus, every other doubled odd modulus
+after the parity restriction is divisible by `3`. -/
+theorem doubled_contain_three (D : Finset ℕ) (a : ℕ → ℤ) (hN : IsNDCS D a) (h2 : 2 ∈ D)
+    (h4 : ∀ d ∈ D, ¬ 4 ∣ d) (h6 : 6 ∈ D) :
+    ∀ e ∈ D, e ≠ 2 → e ≠ 6 → 2 ∣ e → 3 ∣ half e := by
+  intro e he he2 he6 h2e
+  obtain ⟨b, -, -, -, -, -, hshare⟩ := parity_restriction D a hN h2 h4
+  have hg := hshare 6 (mem_erase.2 ⟨by norm_num, h6⟩) e (mem_erase.2 ⟨he2, he⟩)
+    (Ne.symm he6) (by norm_num) h2e
+  have h63 : half 6 = 3 := by decide
+  rw [h63] at hg
+  rcases Nat.coprime_or_dvd_of_prime Nat.prime_three (half e) with h | h
+  · rw [Nat.Coprime] at h; omega
+  · exact h
+
 end NDCS
