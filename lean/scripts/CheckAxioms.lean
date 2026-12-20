@@ -20,3 +20,4 @@ and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
 #print axioms NDCS.slice_coprime_six
 #print axioms NDCS.slice_one_lt
 #print axioms NDCS.slice_A_empty_of_six
+#print axioms NDCS.B_meets_A_of_doubled_copy

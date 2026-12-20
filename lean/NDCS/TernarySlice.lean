@@ -181,4 +181,30 @@ theorem slice_A_empty_of_six (D : Finset ℕ) (a : ℕ → ℤ) (hN : IsNDCS D a
   · subst hd6; exact hA.1 (by decide)
   · exact hA.1 (doubled_contain_three D a hN h2 h4 h6 d hdD hd2 hd6 hA.2)
 
+/-- **A class `3 d` with a copy on each slice** (paper, Section 3): if the odd modulus `d` with
+`3 ∣ d` also has its doubled copy `2 d` in the system, then the support of `d` on the slice meets
+every support in list `A`. -/
+theorem B_meets_A_of_doubled_copy (D : Finset ℕ) (a : ℕ → ℤ) (hN : IsNDCS D a) (h2 : 2 ∈ D)
+    (h4 : ∀ d ∈ D, ¬ 4 ∣ d) (d e : ℕ) (hdd : 2 * d ∈ D) (hd2 : ¬ 2 ∣ d)
+    (h3 : 3 ∣ d) (he : e ∈ D) (he2 : e ≠ 2) (hA : InA e) :
+    1 < Nat.gcd (red 3 (half d)) (red 3 (half e)) := by
+  obtain ⟨b, -, -, -, -, -, hshare⟩ := parity_restriction D a hN h2 h4
+  have hhd : half d = d := by simp [half, hd2]
+  have hh2d : half (2 * d) = d := by simp [half, Nat.mul_div_cancel_left d two_pos]
+  have h2d2 : 2 * d ≠ 2 := by
+    intro h; have : d = 1 := by omega
+    exact absurd (this ▸ h3) (by decide)
+  have hne : 2 * d ≠ e := fun h => hA.1 (by rw [← h, hh2d]; exact h3)
+  have hg := hshare (2 * d) (mem_erase.2 ⟨h2d2, hdd⟩) e (mem_erase.2 ⟨he2, he⟩) hne
+    (dvd_mul_right 2 d) hA.2
+  rw [hh2d] at hg
+  obtain ⟨k, hk⟩ := h3
+  have hrd : red 3 (half d) = k := by
+    rw [hhd]; simp [red, hk, Nat.mul_div_cancel_left k (by norm_num : 0 < 3)]
+  have hre : red 3 (half e) = half e := by simp [red, hA.1]
+  rw [hrd, hre]
+  rw [hk] at hg
+  have hcop : Nat.Coprime 3 (half e) := (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 hA.1
+  rwa [Nat.Coprime.gcd_mul_left_cancel k hcop] at hg
+
 end NDCS
