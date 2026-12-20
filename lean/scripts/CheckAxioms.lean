@@ -21,3 +21,10 @@ and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
 #print axioms NDCS.slice_one_lt
 #print axioms NDCS.slice_A_empty_of_six
 #print axioms NDCS.B_meets_A_of_doubled_copy
+#print axioms NDCS.centred_of_singleton
+#print axioms NDCS.singleton_unique
+#print axioms NDCS.case1_centred
+#print axioms NDCS.case2_same_prime
+#print axioms NDCS.case2_two_copies
+#print axioms NDCS.case3_doubled_centred
+#print axioms NDCS.case3_two_centres

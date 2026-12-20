@@ -54,7 +54,8 @@ The Lean 4 project in [`lean/`](lean/) uses Mathlib. Build it with `lake build` 
 | Theorem 1 from Lemma 3 and Theorem 4 | Proved, with Theorem 4 as an explicit hypothesis (`NDCS.theorem1`) |
 | Theorem 4, Section 3: prime-class insertion, parity and fibre restrictions | Proved (`NDCS/NormalForm.lean`) |
 | Theorem 4, Section 3: the ternary slice and the lists `A`, `B`, `C` | Proved (`NDCS/TernarySlice.lean`) |
-| Theorem 4: case routing, distortion comparison, certified sums | Not formalized |
+| Theorem 4, Section 3.1: the structural facts behind the routing | Proved (`NDCS/Routing.lean`) |
+| Theorem 4: 3,5 grids, case envelopes, distortion comparison, certified sums, tail | Not yet formalized, see [`lean/ROADMAP.md`](lean/ROADMAP.md) |
 
 No statement of the paper is assumed as an `axiom`. Theorem 4 appears only as a named hypothesis `SixPrimeTheorem` in the statements that depend on it.
 
