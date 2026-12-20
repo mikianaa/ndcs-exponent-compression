@@ -52,7 +52,8 @@ The Lean 4 project in [`lean/`](lean/) uses Mathlib. Build it with `lake build` 
 | Lemma 3, restriction to one lift per first digit | Proved (`NDCS.compression`) |
 | Lemma 3, the sufficient condition `c_p(D) < 1` for the lifts | Proved (`NDCS.lifts_of_cost_lt_one`) |
 | Theorem 1 from Lemma 3 and Theorem 4 | Proved, with Theorem 4 as an explicit hypothesis (`NDCS.theorem1`) |
-| Theorem 4: case analysis, distortion comparison, certified sums | Not formalized |
+| Theorem 4, Section 3: prime-class insertion, parity and fibre restrictions | Proved (`NDCS/NormalForm.lean`) |
+| Theorem 4: case routing, distortion comparison, certified sums | Not formalized |
 
 No statement of the paper is assumed as an `axiom`. Theorem 4 appears only as a named hypothesis `SixPrimeTheorem` in the statements that depend on it.
 

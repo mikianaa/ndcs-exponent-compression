@@ -11,3 +11,7 @@ and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
 #print axioms NDCS.lifts_of_cost_lt_one
 #print axioms NDCS.compression_of_cost
 #print axioms NDCS.theorem1
+#print axioms NDCS.insert_prime_class
+#print axioms NDCS.insert_prime_classes
+#print axioms NDCS.parity_restriction
+#print axioms NDCS.fibre_restriction
