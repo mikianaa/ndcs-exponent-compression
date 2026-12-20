@@ -8,3 +8,6 @@ and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
 #print axioms NDCS.no_squarefree_NDCS
 #print axioms NDCS.squarefree_cover_has_intersection
 #print axioms NDCS.compression
+#print axioms NDCS.lifts_of_cost_lt_one
+#print axioms NDCS.compression_of_cost
+#print axioms NDCS.theorem1

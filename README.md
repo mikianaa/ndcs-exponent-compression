@@ -8,7 +8,7 @@ In 1988 Berger, Erdős, Felzenbaum and Fraenkel asked whether the integers can b
 
 The paper proves a more general sufficient condition. It excludes an NDCS whenever the moduli have exponent at most one at each of 2, 3, 5, 7, 11 and 13. Exponents at larger primes are unrestricted. An exponent compression lemma extends this to certain repeated prime powers.
 
-> **Status.** This is a computer-assisted proof that has **not yet been independently reviewed**. The finite computations are reproducible with the standard library of Python. The Lean formalization in [`lean/`](lean/) covers the definitions and the logical reductions, not yet the analytic core. See [Formalization status](#formalization-status).
+> **Status.** This is a computer-assisted proof that has **not yet been independently reviewed**. The finite computations are reproducible with the standard library of Python. The Lean formalization in [`lean/`](lean/) proves Lemma 3 and derives Theorem 1 and Corollary 2 from Theorem 4. Theorem 4 itself, the analytic and computational core, is not yet formalized. See [Formalization status](#formalization-status).
 
 ## How the argument fits together
 
@@ -50,8 +50,8 @@ The Lean 4 project in [`lean/`](lean/) uses Mathlib. Build it with `lake build` 
 | ND restated as incongruence modulo the gcd | Proved |
 | Corollary 2 from Theorem 4 | Proved, with Theorem 4 as an explicit hypothesis |
 | Lemma 3, restriction to one lift per first digit | Proved (`NDCS.compression`) |
-| Lemma 3, the sufficient condition `c_p(D) < 1` for the lifts | Not yet formalized |
-| Theorem 1 from Lemma 3 and Theorem 4 | Not yet formalized |
+| Lemma 3, the sufficient condition `c_p(D) < 1` for the lifts | Proved (`NDCS.lifts_of_cost_lt_one`) |
+| Theorem 1 from Lemma 3 and Theorem 4 | Proved, with Theorem 4 as an explicit hypothesis (`NDCS.theorem1`) |
 | Theorem 4: case analysis, distortion comparison, certified sums | Not formalized |
 
 No statement of the paper is assumed as an `axiom`. Theorem 4 appears only as a named hypothesis `SixPrimeTheorem` in the statements that depend on it.
