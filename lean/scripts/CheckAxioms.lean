@@ -45,3 +45,4 @@ and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
 #print axioms NDCS.sum_inv_pow_le
 #print axioms NDCS.frac_le_sum
 #print axioms NDCS.cover_tuple
+#print axioms NDCS.stageHit_le_rep

@@ -14,3 +14,4 @@ import NDCS.Dyadic
 import NDCS.Rules
 import NDCS.Stage
 import NDCS.CRTBridge
+import NDCS.StageChain
