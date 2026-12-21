@@ -40,3 +40,7 @@ and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
 #print axioms NDCS.dyadic_compare
 #print axioms NDCS.paper_dyadic
 #print axioms NDCS.classify
+#print axioms NDCS.hit_eq_phi
+#print axioms NDCS.sum_le_count_div
+#print axioms NDCS.sum_inv_pow_le
+#print axioms NDCS.frac_le_sum
