@@ -68,3 +68,5 @@ and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
 #print axioms NDCS.GridCert.grid_sound_norm
 #print axioms NDCS.Continuation.continuation_tail
 #print axioms NDCS.Continuation.tailRun_sound
+#print axioms NDCS.Sieve.mem_sieve_iff_prime
+#print axioms NDCS.Sieve.primes2500_eq_nth

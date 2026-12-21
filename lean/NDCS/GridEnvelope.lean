@@ -27,7 +27,11 @@ the stage of an outside prime `q` by a count over the initial coordinates, and r
    most `∏_{c ∈ S} #R_c`. In `cap_card_digits` the set `R_c` is the set of digits modulo `c` not used
    by any class of modulus `c` in the family (the copies of the prime class `c`), so the count is at most
    `∏_{c ∈ S} (c - #used_c) = ∏ r_c`.
-   *Use:* this justifies the caps `c_S` in the tables of Sections 5 and 7.
+   *Use:* this justifies the caps `c_S` in the tables of Sections 5 and 7 *when* the moduli being
+   compared are exactly `(∏_{c ∈ S} c) · q^e` in one ND family (same list, or same slice fibre after
+   restriction). It does not cover core primes occurring squared (e.g. `9q`, `9q'`, which need
+   Lemma 3's one lift per first digit) or moduli from different lists whose gcd carries extra
+   `{2,3}`-factors; each application in the glue must check it is in the covered setting.
 
 3. **The chord bound** (`chord_le`, `phi_convexOn`, `cap_split`, `sum_le_cap`). For convex `φ` and
    `0 ≤ z ≤ R`, `φ(M + z) - φ(M) ≤ (z / R)(φ(M + R) - φ(M))`; `φ_q` of `NDCS/Stage.lean` is convex.
