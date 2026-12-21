@@ -47,3 +47,4 @@ and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
 #print axioms NDCS.cover_tuple
 #print axioms NDCS.stageHit_le_rep
 #print axioms NDCS.prefix_weight_le
+#print axioms NDCS.card_blockPrimes_mul_le

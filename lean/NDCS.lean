@@ -15,3 +15,4 @@ import NDCS.Rules
 import NDCS.Stage
 import NDCS.CRTBridge
 import NDCS.StageChain
+import NDCS.PrimeBlocks
