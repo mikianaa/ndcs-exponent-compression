@@ -11,3 +11,4 @@ import NDCS.Alignment
 import NDCS.AlignChain
 import NDCS.Majorize
 import NDCS.Dyadic
+import NDCS.Rules

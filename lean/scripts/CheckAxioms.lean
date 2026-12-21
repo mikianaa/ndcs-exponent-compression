@@ -39,3 +39,4 @@ and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
 #print axioms NDCS.majorize
 #print axioms NDCS.dyadic_compare
 #print axioms NDCS.paper_dyadic
+#print axioms NDCS.classify

@@ -55,7 +55,11 @@ The Lean 4 project in [`lean/`](lean/) uses Mathlib. Build it with `lake build` 
 | Theorem 4, Section 3: prime-class insertion, parity and fibre restrictions | Proved (`NDCS/NormalForm.lean`) |
 | Theorem 4, Section 3: the ternary slice and the lists `A`, `B`, `C` | Proved (`NDCS/TernarySlice.lean`) |
 | Theorem 4, Section 3.1: the structural facts behind the routing | Proved (`NDCS/Routing.lean`) |
-| Theorem 4: 3,5 grids, case envelopes, distortion comparison, certified sums, tail | Not yet formalized, see [`lean/ROADMAP.md`](lean/ROADMAP.md) |
+| Theorem 4, Section 4: the distorted measure and the coverage criterion | Proved (`NDCS/Distortion.lean`) |
+| Theorem 4, Section 4.1: alignment of the previous coordinates | Proved (`NDCS/Alignment.lean`, `NDCS/AlignChain.lean`) |
+| Theorem 4, Section 4.2: dyadic majorization | Proved (`NDCS/Majorize.lean`, `NDCS/Dyadic.lean`) |
+| Theorem 4, Section 6: classification of singleton-free intersecting lists into the six rules | Proved (`NDCS/Rules.lean`) |
+| Theorem 4: 3,5 grids, stage bound, case envelopes, certified sums, tail | Not yet formalized, see [`lean/ROADMAP.md`](lean/ROADMAP.md) |
 
 No statement of the paper is assumed as an `axiom`. Theorem 4 appears only as a named hypothesis `SixPrimeTheorem` in the statements that depend on it.
 
