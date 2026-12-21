@@ -34,3 +34,4 @@ and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
 #print axioms NDCS.mu_marginal
 #print axioms NDCS.mu_le
 #print axioms NDCS.distortion_criterion
+#print axioms NDCS.alignment_one

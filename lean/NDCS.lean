@@ -7,3 +7,4 @@ import NDCS.NormalForm
 import NDCS.TernarySlice
 import NDCS.Routing
 import NDCS.Distortion
+import NDCS.Alignment
