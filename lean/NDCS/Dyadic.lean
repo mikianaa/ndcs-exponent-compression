@@ -378,4 +378,71 @@ theorem paper_dyadic (uX : ℕ → ℝ) (BX : ℕ) (hanti : Antitone uX) (hnn : 
   | s + 1 =>
     exact expect_theta_succ uX BX hanti hnn hB a x ha0 hx0 hx1 htail s
 
+/-! ## The third moment of `2^Y` -/
+
+/-- `E 8^Y = 1 + 7 ∑_{r<R} 8^r Pr(Y ≥ r + 1)` for `Y` truncated at `R`. -/
+theorem piY_moment (a x : ℝ) (R : ℕ) :
+    ∑ y ∈ range (R + 1), piY a x R y * (8 : ℝ) ^ y
+      = 1 + 7 * ∑ r ∈ range R, (8 : ℝ) ^ r * uY a x (r + 1) := by
+  have hF : ∀ y ∈ range (R + 1), (8 : ℝ) ^ y
+      = (fun v : ℝ => v ^ 3) 1 + ∑ r ∈ range R, incr (fun v : ℝ => v ^ 3) r * (if r < y then 1 else 0) := by
+    intro y hy
+    rw [← pow_eq_interp (fun v : ℝ => v ^ 3) R y (by rw [mem_range] at hy; omega)]
+    show (8 : ℝ) ^ y = ((2 : ℝ) ^ y) ^ 3
+    rw [← pow_mul, mul_comm, pow_mul]; norm_num
+  rw [sum_congr rfl (fun y hy => by rw [hF y hy])]
+  simp only [mul_add, sum_add_distrib, mul_sum]
+  rw [← sum_mul, piY_sum, sum_comm]
+  simp only [one_pow, one_mul]
+  congr 1
+  apply sum_congr rfl
+  intro r hr
+  have := piY_tail a x R r (mem_range.mp hr)
+  have hinc : incr (fun v : ℝ => v ^ 3) r = 7 * 8 ^ r := by
+    simp only [incr]
+    rw [← pow_mul, ← pow_mul, show (r + 1) * 3 = r * 3 + 3 by ring, pow_add,
+      show (2 : ℝ) ^ (r * 3) = 8 ^ r by rw [mul_comm, pow_mul]; norm_num]
+    ring
+  calc ∑ y ∈ range (R + 1), piY a x R y * (incr (fun v : ℝ => v ^ 3) r * (if r < y then 1 else 0))
+      = incr (fun v : ℝ => v ^ 3) r * ∑ y ∈ range (R + 1), piY a x R y * (if r < y then 1 else 0) := by
+        rw [mul_sum]; apply sum_congr rfl; intro y _; ring
+    _ = 7 * (8 ^ r * uY a x (r + 1)) := by rw [this, hinc]; ring
+
+/-- **The third moment of the paper's `Y`.** With `0 ≤ a`, `0 < x` and `8x² < 1`,
+`E 8^Y ≤ 1 + 7a (1 + 4x / ((1 - x)(1 - 8x²)))`. -/
+theorem piY_moment_le (a x : ℝ) (ha : 0 ≤ a) (hx0 : 0 < x) (hx1 : x < 1) (hx8 : 8 * x ^ 2 < 1)
+    (R : ℕ) :
+    ∑ y ∈ range (R + 1), piY a x R y * (8 : ℝ) ^ y
+      ≤ 1 + 7 * a * (1 + 4 * x / ((1 - x) * (1 - 8 * x ^ 2))) := by
+  rw [piY_moment]
+  have h1x : 0 < 1 - x := by linarith
+  have h8 : 0 < 1 - 8 * x ^ 2 := by linarith
+  suffices h : ∑ r ∈ range R, (8 : ℝ) ^ r * uY a x (r + 1)
+      ≤ a * (1 + 4 * x / ((1 - x) * (1 - 8 * x ^ 2))) by nlinarith
+  rcases R with _ | R
+  · simp only [range_zero, sum_empty]; positivity
+  rw [sum_range_succ']
+  simp only [pow_zero, one_mul, zero_add]
+  have hterm : ∀ r, (8 : ℝ) ^ (r + 1) * uY a x (r + 1 + 1)
+      = a * x / (2 * (1 - x)) * 8 * (8 * x ^ 2) ^ r := by
+    intro r
+    simp only [uY]
+    field_simp
+    ring
+  rw [sum_congr rfl (fun r _ => hterm r), ← mul_sum]
+  have hg : ∑ i ∈ range R, (8 * x ^ 2) ^ i ≤ 1 / (1 - 8 * x ^ 2) := by
+    have := geom_sum_Ico_le_of_lt_one (m := 0) (n := R) (by positivity) hx8
+    rw [← range_eq_Ico, pow_zero] at this
+    exact this
+  have huY1 : uY a x 1 = a := rfl
+  rw [huY1]
+  have hc : 0 ≤ a * x / (2 * (1 - x)) * 8 := by positivity
+  calc a * x / (2 * (1 - x)) * 8 * ∑ i ∈ range R, (8 * x ^ 2) ^ i + a
+      ≤ a * x / (2 * (1 - x)) * 8 * (1 / (1 - 8 * x ^ 2)) + a := by
+        have := mul_le_mul_of_nonneg_left hg hc
+        linarith
+    _ = a * (1 + 4 * x / ((1 - x) * (1 - 8 * x ^ 2))) := by
+        field_simp
+        ring
+
 end NDCS
