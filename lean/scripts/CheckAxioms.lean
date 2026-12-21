@@ -28,3 +28,9 @@ and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
 #print axioms NDCS.case2_two_copies
 #print axioms NDCS.case3_doubled_centred
 #print axioms NDCS.case3_two_centres
+#print axioms NDCS.sum_weight
+#print axioms NDCS.sum_weight_covered
+#print axioms NDCS.weight_le
+#print axioms NDCS.mu_marginal
+#print axioms NDCS.mu_le
+#print axioms NDCS.distortion_criterion

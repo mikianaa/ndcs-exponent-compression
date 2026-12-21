@@ -10,3 +10,4 @@ paper/*.toc
 paper/*.synctex.gz
 verification/results-run/
 hexagon/dist/
+lean/scratch/
