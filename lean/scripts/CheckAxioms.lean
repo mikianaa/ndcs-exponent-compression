@@ -53,3 +53,11 @@ and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
 #print axioms NDCS.pos_div_le_cube
 #print axioms NDCS.piY_moment_le
 #print axioms NDCS.rep_eq_Ex
+#print axioms NDCS.CertStep.step_dominates
+#print axioms NDCS.CertStep.expect_le_of_dominated
+#print axioms NDCS.caps35c
+#print axioms NDCS.extras_intersect_15
+#print axioms NDCS.cap_card_digits
+#print axioms NDCS.sum_le_cap
+#print axioms NDCS.number_leafToCentre_ge
+#print axioms NDCS.tail_beyond
