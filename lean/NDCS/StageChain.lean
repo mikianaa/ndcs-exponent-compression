@@ -89,4 +89,35 @@ theorem stageHit_le_rep (μ₀ : Ω₀ → ℝ) (hμ₀ : ∀ x, 0 ≤ μ₀ x)
 
 end
 
+section prefixBound
+
+variable {Y : Type*} [Fintype Y] [DecidableEq Y] [Nonempty Y]
+
+/-- **Mass of a set under one stage.** A set of `M` points of the new coordinate has conditional
+probability at most `M / (|Y| (1 - δ))`. -/
+theorem sum_weight_le (δ : ℝ) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) (C A : Finset Y) :
+    ∑ y ∈ A, weight δ C y ≤ (A.card : ℝ) / ((Fintype.card Y : ℝ) * (1 - δ)) := by
+  calc ∑ y ∈ A, weight δ C y ≤ ∑ _y ∈ A, 1 / ((Fintype.card Y : ℝ) * (1 - δ)) :=
+        sum_le_sum (fun y _ => weight_le δ C hδ0 hδ1 y)
+    _ = _ := by rw [sum_const, nsmul_eq_mul]; ring
+
+/-- **Prefix bound.** If `|Y| = q^e` and `|A| ≤ q^{e-d}` with `d ≤ e`, the conditional probability of
+`A` is at most `1 / (q^d (1 - δ))`, that is `a_q / q^{d-1}` with `a_q = 1 / (q (1 - δ))`. -/
+theorem prefix_weight_le (δ : ℝ) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) (C A : Finset Y) (q e d : ℕ)
+    (hq : 0 < q) (hY : Fintype.card Y = q ^ e) (hde : d ≤ e) (hA : A.card ≤ q ^ (e - d)) :
+    ∑ y ∈ A, weight δ C y ≤ 1 / ((q : ℝ) ^ d * (1 - δ)) := by
+  have h1δ : 0 < 1 - δ := by linarith
+  have hqr : (0 : ℝ) < q := by exact_mod_cast hq
+  refine (sum_weight_le δ hδ0 hδ1 C A).trans ?_
+  rw [hY, div_le_div_iff₀ (by positivity) (by positivity)]
+  have hpow : ((q ^ e : ℕ) : ℝ) = (q : ℝ) ^ (e - d) * (q : ℝ) ^ d := by
+    rw [← pow_add, Nat.sub_add_cancel hde]; push_cast; ring
+  have hA' : (A.card : ℝ) ≤ (q : ℝ) ^ (e - d) := by exact_mod_cast hA
+  rw [hpow]
+  have : (A.card : ℝ) * ((q : ℝ) ^ d * (1 - δ)) ≤ (q : ℝ) ^ (e - d) * ((q : ℝ) ^ d * (1 - δ)) :=
+    mul_le_mul_of_nonneg_right hA' (by positivity)
+  nlinarith [this]
+
+end prefixBound
+
 end NDCS
