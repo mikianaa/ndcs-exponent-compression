@@ -23,10 +23,46 @@
 | `NDCS/CRTBridge.lean` | Coverage of `ℤ` gives coverage of every tuple of prime-power residues |
 | `NDCS/PrimeBlocks.lean` | The primes in `(n, 2n]` divide `C(2n, n) ≤ 4^n`; hence `#{primes in (2^m, 2^{m+1}]} · m ≤ 2^{m+1}` |
 | `NDCS/BlockTail.lean` | The analytic tail: the growth `∏ (1 + c/p)` up to block `m` is at most `exp(∑ 2c/m')`; the sum of `growth / (q-1)^3` over primes is bounded block by block and then by a geometric series |
+| `NDCS/CertStep.lean` | Section 8: the upward-rounded convolution step dominates the exact law; expectations of nondecreasing functions are bounded by the rounded masses |
+| `NDCS/Grid35.lean` | Section 3.2: caps and intersection lemmas for the 3,5 grids |
+| `NDCS/GridEnvelope.lean` | Section 5: count bound `H ∏ (1 + X_p)`, the cap lemma when the gcd is exactly the core, chord bounds |
+| `NDCS/CapSlice.lean` | Section 5: the cap lemma on a slice for moduli from different lists (gcd `g · P` with `g ∈ {1,2,3,6}`; parity and ternary digit force agreement) |
+| `NDCS/ListCount.lean` | Section 6.1: rule counts `number`, permitted counts, role exchanges within each rule's ranges |
+| `NDCS/SliceCriterion.lean` | Sections 4–5: the slice criterion (`1 ≤` core charge + sum of stage costs) in aligned, power-of-two form |
+| `NDCS/GridCert.lean` | Section 8: the grid program and its soundness; 100-stage kernel check for `7n` |
+| `NDCS/Continuation.lean` | Section 8.1: backward kernel program and third-moment tail program with soundness |
+| `NDCS/TailAssembly.lean` | Analytic tail beyond `2^25` from Chebyshev blocks; `E 8^Y ≤ 1 + 15/q` |
+| `NDCS/Sieve.lean` | A kernel-evaluable segmented sieve, proved correct; the first 2500 primes |
+| `NDCS/GridCase*.lean` | Section 5 glue: from a slice satisfying the abstract grid hypotheses (`GridHyp`, `GridCapHyp`) to `1 ≤` core charge + certificate-shaped stage costs (`grid_criterion`, `grid_cert_criterion`, `grid_cap_criterion`, `stage_le_cap`) |
+| `NDCS/GridRun.lean` | The capped grid program (top-`c` increments per part), truncation term, soundness (`gridCapGo_sound`, `trunc_sound`, `grid_total`) |
+| `NDCS/ContRunDefs.lean` | Fast kernel versions of the continuation programs, proved equal to the reference ones |
+| `NDCS/ListProg*.lean` | Section 6: the list program, role placement and exchange inequalities, `Δ₀`/`Δ₁` corrections and star-5 savings, with soundness (`dp_sound`, `deltaRun_sound`, `fifthRun_sound`) |
+
+### Certificate library `NDCSCert` (kernel computations; `lake build NDCSCert`, about 5.5 hours)
+
+| File | Content |
+| --- | --- |
+| `NDCS/GridRun<key>.lean` | Finite part (stages up to `p_2500`) of all 18 grid certificates, `finite_bound_<key>`; with Python's continuation term and EPS they reproduce `general17_certificate.json` exactly |
+| `NDCS/ContRun*.lean` | Primes `p_2501 … p_200000` and those in `(p_J, 2^25]` certified by the sieve; continuation kernel run; `continuation_bound` (all new tails are below the certificate's) |
+| `NDCS/ListProgEval*.lean` | List program on the first 100 stages (eight rule values, corrections) and `probCheck_100`; agrees exactly with Python |
+
+`scripts/CheckAxiomsCert.lean` checks the axioms of these theorems.
 
 Everything builds without `sorry`, and `scripts/CheckAxioms.lean` shows only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Theorem 4: what remains
+
+The remaining gaps after round 3 of the parallel work:
+
+1. **Truncated versus full law.** `grid_cert_criterion` uses the law of `Y` truncated at `R`; `GridRun` bounds the untruncated `lawPt`. A stochastic-dominance lemma is needed.
+2. **Capped keys.** A capped analogue of `grid_cert_criterion`, through `stage_le_cap` (selection form), with the stage index translated to the paper's index.
+3. **From the finite part to the continuation.** Export from `GridRun` the final masses and moment at stage `N`, bound the mass at `J' ≥ L` after `N`, and use `capPhi ≤ φ` after `N`; then chain with `ContRun.continuation_bound`.
+4. **Saturation** (`eq:sat`, `single()`): `5f_saturated`, `7f_saturated`, `7m_sat`.
+5. **Large centres and mixtures** (Section 7: `multiple`, `large`, `mixed7`).
+6. **Lists**: the mathematical content of Section 6.2 and the full run to `N = 2500`.
+7. **Instantiation and assembly**: each case's grid hypotheses from `TernarySlice`, `Routing`, `Grid35`; the exhaustiveness of the routing; Theorem 4.
+
+### Earlier notes
 
 1. **Section 3.2, the 3,5 grids.** The special cases with a single `3` and a doubled `5`, using the same fibre and intersection lemmas.
 2. **Glue.** Instantiate the distortion construction with the core digits and the prime-power coordinates of a slice, and combine the pieces above into: total cost below one rules out coverage.

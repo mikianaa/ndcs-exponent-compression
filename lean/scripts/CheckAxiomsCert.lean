@@ -1,0 +1,24 @@
+import NDCSCert
+#print axioms NDCS.GridRun.Grid5t.finite_bound_5t
+#print axioms NDCS.GridRun.Grid5f.finite_bound_5f
+#print axioms NDCS.GridRun.Grid7f.finite_bound_7f
+#print axioms NDCS.GridRun.Grid7n.finite_bound_7n
+#print axioms NDCS.GridRun.Grid57.finite_bound_57
+#print axioms NDCS.GridRun.Grid511.finite_bound_511
+#print axioms NDCS.GridRun.Grid5g.finite_bound_5g
+#print axioms NDCS.GridRun.Grid7g.finite_bound_7g
+#print axioms NDCS.GridRun.Gridgg.finite_bound_gg
+#print axioms NDCS.GridRun.Grid7m.finite_bound_7m
+#print axioms NDCS.GridRun.Grid35a.finite_bound_35a0
+#print axioms NDCS.GridRun.Grid35a.finite_bound_35a1
+#print axioms NDCS.GridRun.Grid35a.finite_bound_35a2
+#print axioms NDCS.GridRun.Grid35a.finite_bound_35a3
+#print axioms NDCS.GridRun.Grid35a.finite_bound_35a4
+#print axioms NDCS.GridRun.Grid35c.finite_bound_35c0
+#print axioms NDCS.GridRun.Grid35c.finite_bound_35c1
+#print axioms NDCS.GridRun.Grid35c2.finite_bound_35c2
+#print axioms NDCS.ContRun.continuation_bound
+#print axioms NDCS.ContRun.Ctail_sound
+#print axioms NDCS.ContRun.l1_eq_nth
+#print axioms NDCS.ContRun.l2_eq
+#print axioms NDCS.ListProg.Eval.probCheck_100
