@@ -22,3 +22,6 @@ import NDCS.Grid35
 import NDCS.GridEnvelope
 import NDCS.ListCount
 import NDCS.TailAssembly
+import NDCS.CapSlice
+import NDCS.SliceCriterion
+import NDCS.GridCert
