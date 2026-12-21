@@ -105,4 +105,16 @@ theorem sum_inv_pow_le (q : ℝ) (hq : 1 < q) (S : Finset ℕ) (hS : ∀ b ∈ S
     _ ≤ (1 / q) ^ 1 / (1 - 1 / q) := geom_sum_Ico_le_of_lt_one hx0 hx1
     _ = 1 / (q - 1) := by field_simp
 
+/-- **Third-moment bound for the cost.** For `d > 0` and `x ≥ 0`,
+`(2x - d)₊ / d ≤ 32 x³ / (27 d³)`; equality at `x = 3d/4`. This is the paper's
+`max ph_q(x)/x³ = 32 / (27 (q-1)³)` for `t = D_q = q - 1`. -/
+theorem pos_div_le_cube (d x : ℝ) (hd : 0 < d) (hx : 0 ≤ x) :
+    pos (2 * x - d) / d ≤ 32 * x ^ 3 / (27 * d ^ 3) := by
+  rw [div_le_div_iff₀ hd (by positivity)]
+  rcases le_total (2 * x - d) 0 with h | h
+  · rw [pos, max_eq_right h, zero_mul]; positivity
+  · rw [pos, max_eq_left h]
+    have key : 0 ≤ (4 * x - 3 * d) ^ 2 * (2 * x + 3 * d) := by positivity
+    nlinarith [key, sq_nonneg d, hd]
+
 end NDCS
