@@ -21,6 +21,7 @@ current finite mixture by the law of `X_i`.
 -/
 import NDCS.Alignment
 import NDCS.Distortion
+import NDCS.Majorize
 
 namespace NDCS
 
@@ -151,5 +152,70 @@ theorem alignment_chain (K : ℕ) :
       exact mul_nonneg (hW _ hp.1 l hl) (by split_ifs <;> norm_num)
 
 end chain
+
+section repEx
+
+variable {Ω₀ : Type} [Fintype Ω₀] {Y : ℕ → Type} [∀ k, Fintype (Y k)] [∀ k, DecidableEq (Y k)]
+variable {ι : Type*}
+
+/-- The aligned integrand: the indicators `1[d ℓ i ≤ v i]` for `i < K`. -/
+noncomputable def alignInd (d : ι → ℕ → ℕ) (l : ι) : (K : ℕ) → (ℕ → ℝ) → ℝ
+  | 0, _ => 1
+  | K + 1, v => alignInd d l K v * (if ((d l K : ℕ) : ℝ) ≤ v K then 1 else 0)
+
+theorem alignInd_update (d : ι → ℕ → ℕ) (l : ι) (K : ℕ) (c : ℝ) :
+    ∀ k, k ≤ K → ∀ v, alignInd d l k (Function.update v K c) = alignInd d l k v
+  | 0, _, _ => rfl
+  | k + 1, hk, v => by
+    simp only [alignInd, Function.update_of_ne (show k ≠ K by omega),
+      alignInd_update d l K c k (by omega) v]
+
+variable (m₀ : Ω₀ → ℝ) (u : ℕ → ℕ → ℝ) (B : ℕ → ℕ) (s : Finset ι) (core : ι → Ω₀ → ℝ)
+variable (d : ι → ℕ → ℕ) (c : ℝ)
+
+/-- The law of the replacement variables: point masses `u i b - u i (b+1)` at `b < B i`. -/
+def lawX (u : ℕ → ℕ → ℝ) (i b : ℕ) : ℝ := u i b - u i (b + 1)
+
+omit [∀ k, DecidableEq (Y k)] in
+/-- **`rep` is an expectation over independent replacement variables.** -/
+theorem rep_eq_Ex (m : (k : ℕ) → Space Ω₀ Y k → ℝ) (hm0 : m 0 = m₀) (v₀ : ℕ → ℝ) :
+    ∀ (K : ℕ) {τ : Type} (T : Finset τ) (ν : τ → ℝ) (W : τ → ι → ℝ),
+      rep m u B s core d c K T ν W
+        = ∑ x, m₀ x * ∑ j ∈ T, ν j * Ex (lawX u) B (fun _ b => (b : ℝ)) K
+            (fun v => pos (∑ l ∈ s, W j l * alignInd d l K v * core l x - c)) v₀
+  | 0, τ, T, ν, W => by
+    rw [rep.eq_def]
+    simp only [Ex, alignInd, mul_one, hm0]
+    rfl
+  | K + 1, τ, T, ν, W => by
+    rw [rep.eq_def]
+    simp only
+    rw [rep_eq_Ex m hm0 v₀ K]
+    apply sum_congr rfl
+    intro x _
+    congr 1
+    rw [sum_product]
+    apply sum_congr rfl
+    intro j _
+    simp only [Ex, mul_sum]
+    apply sum_congr rfl
+    intro b _
+    rw [Ex_update (lawX u) B (fun _ b => (b : ℝ)) _ K (b : ℝ) K le_rfl v₀]
+    simp only [lawX]
+    rw [mul_assoc]
+    congr 2
+    apply congrArg (fun f => Ex (lawX u) B (fun _ b => (b : ℝ)) K f v₀)
+    funext v
+    congr 1
+    congr 1
+    apply sum_congr rfl
+    intro l _
+    simp only [alignInd, Function.update_self, alignInd_update d l K (b : ℝ) K le_rfl v]
+    have : ((d l K : ℕ) : ℝ) ≤ (b : ℝ) ↔ d l K ≤ b := Nat.cast_le
+    by_cases h : d l K ≤ b
+    · simp [h]
+    · simp [h]
+
+end repEx
 
 end NDCS

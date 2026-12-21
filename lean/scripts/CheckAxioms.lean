@@ -52,3 +52,4 @@ and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
 #print axioms NDCS.sum_blockTerm_le
 #print axioms NDCS.pos_div_le_cube
 #print axioms NDCS.piY_moment_le
+#print axioms NDCS.rep_eq_Ex

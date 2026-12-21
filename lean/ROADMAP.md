@@ -14,13 +14,15 @@
 | `NDCS/Routing.lean` | Theorem 4, Section 3.1: singletons centre intersecting lists; the structural consequences used by the routing in cases 1, 2 and 3 |
 | `NDCS/Distortion.lean` | Theorem 4, Section 4: the stagewise distorted measure (past marginals unchanged, conditional point mass at most `a_k`, hit probability `(α - δ)₊ / (1 - δ)`) and the criterion: initial uncovered mass at most the sum of the expected hits |
 | `NDCS/Alignment.lean` | Section 4.1: alignment of one coordinate. Replacing events `I_ℓ` with `Pr(I_ℓ) ≤ u(d_ℓ)` by `1[X ≥ d_ℓ]` for one variable `X` with tail `u` does not decrease `E(z + Σ w_ℓ 1[I_ℓ] - c)₊` |
-| `NDCS/AlignChain.lean` | Section 4.1: alignment of all previous stages, for any measure built from kernels; every cylinder indicator is replaced by indicators of independent variables |
+| `NDCS/AlignChain.lean` | Section 4.1: alignment of all previous stages, for any measure built from kernels; every cylinder indicator is replaced by indicators of independent variables; the result is an expectation over independent replacement variables |
 | `NDCS/Majorize.lean` | Section 4.2: an expectation over independent coordinates; replacing coordinates one at a time for functions that are separately below their chords and nondecreasing |
-| `NDCS/Dyadic.lean` | Section 4.2: the one-dimensional dyadic comparison `E F(1 + X) ≤ E F(2^Y)` from `E θ_r(1 + X) ≤ Pr(Y ≥ r + 1)`; the paper's laws of `X` (tail `a x^{c-1}`) and `Y` satisfy it |
+| `NDCS/Dyadic.lean` | Section 4.2: the one-dimensional dyadic comparison `E F(1 + X) ≤ E F(2^Y)` from `E θ_r(1 + X) ≤ Pr(Y ≥ r + 1)`; the paper's laws of `X` (tail `a x^{c-1}`) and `Y` satisfy it; `E 8^Y ≤ 1 + 7a(1 + 4x/((1-x)(1-8x²)))` |
 | `NDCS/Rules.lean` | Section 6: every pairwise intersecting family of sets of size at least two lies in one of the rules rank4, triple, pair, fork, triangle, star, with distinct designated elements |
-| `NDCS/Stage.lean` | Section 4: the covered fraction is at most the sum of the class fractions; the hit is increasing; with `δ = t / (2P)` the hit at `F / P` equals `φ_q(F)`; terms sharing a key add up to at most `F / P`; distinct exponents give `∑ q^{-b} ≤ 1 / (q - 1)` |
+| `NDCS/Stage.lean` | Section 4: the covered fraction is at most the sum of the class fractions; the hit is increasing; with `δ = t / (2P)` the hit at `F / P` equals `φ_q(F)`; terms sharing a key add up to at most `F / P`; distinct exponents give `∑ q^{-b} ≤ 1 / (q - 1)`; `(2x - d)₊ / d ≤ 32x³/(27d³)` |
 | `NDCS/StageChain.lean` | Section 4: the expected hit at a stage is at most the aligned expectation divided by `1 - δ`; a prefix of depth `d` has conditional probability at most `1 / (q^d (1 - δ))` |
 | `NDCS/CRTBridge.lean` | Coverage of `ℤ` gives coverage of every tuple of prime-power residues |
+| `NDCS/PrimeBlocks.lean` | The primes in `(n, 2n]` divide `C(2n, n) ≤ 4^n`; hence `#{primes in (2^m, 2^{m+1}]} · m ≤ 2^{m+1}` |
+| `NDCS/BlockTail.lean` | The analytic tail: the growth `∏ (1 + c/p)` up to block `m` is at most `exp(∑ 2c/m')`; the sum of `growth / (q-1)^3` over primes is bounded block by block and then by a geometric series |
 
 Everything builds without `sorry`, and `scripts/CheckAxioms.lean` shows only `propext`, `Classical.choice` and `Quot.sound`.
 
