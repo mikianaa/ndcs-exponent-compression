@@ -80,3 +80,7 @@ and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
 #print axioms NDCS.ListProg.dp_sound
 #print axioms NDCS.ListProg.deltaRun_sound
 #print axioms NDCS.ListProg.fifthRun_sound
+#print axioms NDCS.Assembly.sixPrimeTheorem_of_caseBounds
+#print axioms NDCS.Assembly.routing
+#print axioms NDCS.GridBridge.grid_cap_bridge
+#print axioms NDCS.ListMath.list_criterion

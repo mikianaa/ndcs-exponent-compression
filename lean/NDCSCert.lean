@@ -21,5 +21,13 @@ import NDCS.ListProgEvalTriangle
 import NDCS.ListProgEvalStar3
 import NDCS.ListProgEvalStar4
 import NDCS.ListProgEvalStar5
+import NDCS.CaseInstRows
+import NDCS.GridBridge5t
+import NDCS.GridChainKeys
+import NDCS.GridSat5f
+import NDCS.GridSat7f
+import NDCS.GridSat7m
+import NDCS.ListRunTotal
+import NDCS.MixedTail
 
 /-! Kernel-checked certificate computations (slow). Built separately with `lake build NDCSCert`. -/
