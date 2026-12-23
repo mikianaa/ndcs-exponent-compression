@@ -187,12 +187,14 @@ def T5Case (D : Finset ℕ) (b : ℕ → ℤ) (v : ℤ) : Prop :=
 /-- **`5f`** (Section 3.1, case 2, coinciding primes `5`): `3` single, `15` doubled, all extras
 centred at `5`, one a singleton. -/
 def F5Case (D : Finset ℕ) (b : ℕ → ℤ) (v : ℤ) : Prop :=
-  6 ∉ D ∧ 15 ∈ D ∧ 30 ∈ D ∧ AllCentred D b v 5 ∧ HasSing D b v 5
+  6 ∉ D ∧ 15 ∈ D ∧ 30 ∈ D ∧ AllCentred D b v 5 ∧ HasSing D b v 5 ∧
+    ((slice D b v).filter (fun l => proj l = 5)).card ≤ 2
 
 /-- **`7f`** (Section 3.1, cases 1, 2 and 3): `3` doubled, or `3` single and `21` doubled; all
 extras centred at `7`, one a singleton. -/
 def F7Case (D : Finset ℕ) (b : ℕ → ℤ) (v : ℤ) : Prop :=
-  (6 ∈ D ∨ (6 ∉ D ∧ 21 ∈ D ∧ 42 ∈ D)) ∧ AllCentred D b v 7 ∧ HasSing D b v 7
+  (6 ∈ D ∨ (6 ∉ D ∧ 21 ∈ D ∧ 42 ∈ D)) ∧ AllCentred D b v 7 ∧ HasSing D b v 7 ∧
+    ((slice D b v).filter (fun l => proj l = 7)).card ≤ 3
 
 /-- **Two different centres** (Sections 3.1 case 3 and 5.2): `A` has a singleton at `p ≥ 7`, `B`
 on the slice a singleton at `r ≠ p`; every doubled modulus contains `p`, `B ∪ C` is centred at

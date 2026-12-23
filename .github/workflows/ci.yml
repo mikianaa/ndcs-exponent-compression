@@ -2,7 +2,16 @@ name: CI
 
 on:
   push:
+    branches: [main, develop]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   reproduce:
@@ -20,15 +29,31 @@ jobs:
   lean:
     name: Build the Lean formalization
     runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      LEAN_NUM_THREADS: "1"
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
+      - name: Build pinned Lean project with Mathlib cache
+        uses: leanprover/lean-action@v1
         with:
           lake-package-directory: lean
           use-mathlib-cache: true
-      - name: Check that no axioms beyond the standard ones are used
+          build: true
+      - name: Audit axioms of the final theorems
         working-directory: lean
-        run: lake env lean scripts/CheckAxioms.lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean scripts/CheckAxioms.lean | tee axiom-audit.log
+          python3 scripts/check_axiom_log.py axiom-audit.log
+      - name: Upload axiom audit log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ndcs-axiom-audit
+          path: lean/axiom-audit.log
+          if-no-files-found: ignore
 
   paper:
     name: Compile the paper with pdfLaTeX
