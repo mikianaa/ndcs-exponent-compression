@@ -581,7 +581,7 @@ theorem stt_le_one (skip T qs : List ℕ) (k₀ : ℕ) {i : ℕ}
 /-- Abstract one-centre certificate instantiation. It constructs the finite stage list covering
 every prime divisor of the moduli, bounds all stage exponents, and proves the numerical lower
 bound without assuming a separate grid or count hypothesis. -/
-theorem one_centre (I : Finset ι) (n : ι → ℕ) (b : ι → ℤ) (tag : ι → τ)
+theorem one_centre {ι τ : Type*} (I : Finset ι) (n : ι → ℕ) (b : ι → ℤ) (tag : ι → τ)
     (p : ℕ) (Rset : Finset ℕ) [Nonempty {x // x ∈ Rset}]
     (r mm c : ℕ) (T : List ℕ) (hp : p.Prime) (hp17 : p < 17)
     (hr : Rset.card = r) (hRsub : Rset ⊆ range p)
@@ -700,7 +700,7 @@ theorem one_centre (I : Finset ι) (n : ι → ℕ) (b : ι → ℤ) (tag : ι �
 /-- The three ordinary capped one-centre certificates (5t, 5f, 7f) contradict coverage.
 This exposes only the concrete residue-family and cap conditions, not any numerical
 or grid hypothesis. -/
-theorem one_centre_contra (I : Finset ι) (n : ι → ℕ) (b : ι → ℤ) (tag : ι → τ)
+theorem one_centre_contra {ι τ : Type*} (I : Finset ι) (n : ι → ℕ) (b : ι → ℤ) (tag : ι → τ)
     (p : ℕ) (Rset : Finset ℕ) [Nonempty {x // x ∈ Rset}]
     (r mm c : ℕ) (T : List ℕ)
     (hkey : (p = 5 ∧ r = 2 ∧ mm = 3 ∧ c = 2 ∧ T = GridCert.schedPlain) ∨
