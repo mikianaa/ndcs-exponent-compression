@@ -84,3 +84,8 @@ and `Quot.sound`. In particular Theorem 4 is a hypothesis, never an axiom. -/
 #print axioms NDCS.Assembly.routing
 #print axioms NDCS.GridBridge.grid_cap_bridge
 #print axioms NDCS.ListMath.list_criterion
+
+-- Unconditional final theorems: fail CI if any audit is missing or nonstandard.
+#print axioms NDCS.Assembly.sixPrimeTheorem
+#print axioms NDCS.Assembly.theorem1_verified
+#print axioms NDCS.Assembly.no_squarefree_NDCS_verified

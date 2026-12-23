@@ -33,6 +33,7 @@ Downstream, `sixPrimeTheorem_of_caseBounds` combines with `no_squarefree_NDCS`
 unconditional. `CaseBounds` itself is **not** proved here (see `AssemblyDefs.lean`).
 -/
 import NDCS.AssemblyC35
+import NDCS.AssemblyCopies
 
 namespace NDCS
 namespace Assembly
@@ -147,7 +148,8 @@ theorem SliceCtx.case1 (ctx : SliceCtx D a b v) (h6 : 6 ∈ D) : SliceCase D b v
     have hhs : HasSing D b v p := ⟨d₀, hd₀, hx₀, hsp⟩
     rcases prime_cases hsp.1 (ctx.sing_ge5 hd₀ hsp) with rfl | rfl | h | h | h
     · exact SliceCase.ofT5 ⟨h6, hcen, hhs⟩
-    · exact SliceCase.ofF7 ⟨Or.inl h6, hcen, hhs⟩
+    · exact SliceCase.ofF7 ⟨Or.inl h6, hcen, hhs,
+      InstOne.copies_le_three_noA ctx 7 (fun d hd ha => (hAe d hd ha).elim)⟩
     · exact large_all hsp.1 (by omega) hhs hcen
     · exact large_all hsp.1 (by omega) hhs hcen
     · exact large_all hsp.1 (by omega) hhs hcen
@@ -167,7 +169,8 @@ theorem SliceCtx.case2_seven (ctx : SliceCtx D a b v) (h6 : 6 ∉ D)
   by_cases h21 : 21 ∈ D ∧ 42 ∈ D
   · have hAc := ctx.A_centred_of_copies Nat.prime_seven (by norm_num; exact h21.1)
       (by norm_num; exact h21.2)
-    refine SliceCase.ofF7 ⟨Or.inr ⟨h6, h21⟩, ?_, ⟨d₀, hd₀, Or.inr (Or.inl hB₀), hs⟩⟩
+    refine SliceCase.ofF7 ⟨Or.inr ⟨h6, h21⟩, ?_, ⟨d₀, hd₀, Or.inr (Or.inl hB₀), hs⟩,
+      InstOne.copies_le_three_noA ctx 7 (InstOne.noA_core_of_nosing Nat.prime_seven hA)⟩
     intro e he hx
     rcases hx with hAe | hBCe
     · exact hAc e he hAe
@@ -231,14 +234,16 @@ theorem case2 {v₁ v₂ : ℤ} (ctx₁ : SliceCtx D a b v₁) (ctx₂ : SliceCt
     have hhs : HasSing D b v₁ p₁ := ⟨d₁, hd₁, Or.inr (Or.inl hB1), hs₁⟩
     rcases prime_cases hs₁.1 hp₁ with rfl | rfl | h | h | h
     · obtain ⟨h15, h30, hAc⟩ := hsame 5 five_mem hs₁ hs₂
-      refine ⟨v₁, ctx₁, SliceCase.ofF5 ⟨h6, by simpa using h15, by simpa using h30, ?_, hhs⟩⟩
+      refine ⟨v₁, ctx₁, SliceCase.ofF5 ⟨h6, by simpa using h15, by simpa using h30, ?_, hhs,
+        InstOne.copies_le_two_noAC ctx₁ 5 (InstOne.noA_core_of_nosing (by decide) hA)
+          (InstOne.noC_core_of_other_slice ctx₁ hvv 5 d₂ hB2 (ctx₂.sing_eq hd₂ five_mem hs₂))⟩⟩
       intro e he hx
       rcases hx with hAe | hBCe
       · rw [proj_of_not3 hAe.1]; exact hAc e (mem_erase_of_slice he) hAe
       · exact hBC e he hBCe
     · obtain ⟨h21, h42, hAc⟩ := hsame 7 seven_mem hs₁ hs₂
-      refine ⟨v₁, ctx₁, SliceCase.ofF7 ⟨Or.inr ⟨h6, by simpa using h21, by simpa using h42⟩, ?_,
-        hhs⟩⟩
+      refine ⟨v₁, ctx₁, SliceCase.ofF7 ⟨Or.inr ⟨h6, by simpa using h21, by simpa using h42⟩, ?_, hhs,
+        InstOne.copies_le_three_noA ctx₁ 7 (InstOne.noA_core_of_nosing Nat.prime_seven hA)⟩⟩
       intro e he hx
       rcases hx with hAe | hBCe
       · rw [proj_of_not3 hAe.1]; exact hAc e (mem_erase_of_slice he) hAe
@@ -333,8 +338,9 @@ theorem case3 {v₁ v₂ : ℤ} (ctx₁ : SliceCtx D a b v₁) (ctx₂ : SliceCt
   · obtain ⟨h21, h42, -⟩ := case2_same_prime D a ctx₁.counter.ndcs ctx₁.counter.two_mem
       ctx₁.counter.not4 b v₁ v₂ hvv (ctx₁.counter.sq 7 seven_mem) (mem_erase_of_slice hd₁)
       (mem_erase_of_slice hd₂) hB1.1 hB2.1 hB1.2.1 hB2.2.1 hs₁ hs₂
-    exact ⟨v₁, ctx₁, SliceCase.ofF7 ⟨Or.inr ⟨h6, by simpa using h21, by simpa using h42⟩, hcen,
-      hhs⟩⟩
+    exact ⟨v₁, ctx₁, SliceCase.ofF7 ⟨Or.inr ⟨h6, by simpa using h21, by simpa using h42⟩, hcen, hhs,
+      InstOne.copies_le_three_noC ctx₁ 7
+        (InstOne.noC_core_of_other_slice ctx₁ hvv 7 d₂ hB2 (ctx₂.sing_eq hd₂ seven_mem hs₂))⟩⟩
   all_goals exact ⟨v₁, ctx₁, large_all hs₁.1 (by omega) hhs hcen⟩
 
 /-! ## Section 3.2: `A` with a singleton at `5` -/
