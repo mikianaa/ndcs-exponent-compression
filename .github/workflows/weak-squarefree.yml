@@ -1,0 +1,59 @@
+name: Weak squarefree NDCS
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'lean-general/**'
+      - '.github/workflows/weak-squarefree.yml'
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - 'lean-general/**'
+      - '.github/workflows/weak-squarefree.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    defaults:
+      run:
+        working-directory: lean-general
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download Mathlib cache
+        run: lake exe cache get
+      - name: Build
+        run: lake build NDCSGeneral
+      - name: Kernel axiom audit
+        run: |
+          set -o pipefail
+          lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Audit.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("audit.log").read_text()
+          expected = {
+              "NDCSGeneral.weak_squarefree_verified",
+              "NDCSGeneral.weak_squarefree_noncoverage",
+              "NDCSGeneral.gcd30_squarefree_noncoverage",
+              "NDCSGeneral.weak_intersection_verified",
+          }
+          found = {}
+          for theorem, deps in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", s):
+              found[theorem] = {x.strip() for x in deps.split(",") if x.strip()}
+          for theorem in re.findall(r"'([^']+)' does not depend on any axioms", s):
+              found[theorem] = set()
+          if not expected <= found.keys():
+              raise SystemExit(f"Missing audit entries: {expected - found.keys()}")
+          for theorem in expected:
+              unexpected = found[theorem] - {"propext", "Classical.choice", "Quot.sound"}
+              if unexpected:
+                  raise SystemExit(f"{theorem}: unexpected axioms {unexpected}")
+          print("PASS: all four theorem interfaces have only standard Lean axioms")
+          PY

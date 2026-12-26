@@ -1,0 +1,13 @@
+name = "NDCSGeneral"
+version = "0.1.0"
+defaultTargets = ["NDCSGeneral"]
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+[[require]]
+name = "NDCS"
+git = "https://github.com/mikianaa/ndcs-exponent-compression.git"
+rev = "8101b0d33620dbfe5cfcf726235bda75b49ec4dd"
+subDir = "lean"
+[[lean_lib]]
+name = "NDCSGeneral"

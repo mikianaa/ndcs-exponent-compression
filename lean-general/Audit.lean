@@ -1,0 +1,5 @@
+import NDCSGeneral
+#print axioms NDCSGeneral.weak_squarefree_verified
+#print axioms NDCSGeneral.weak_squarefree_noncoverage
+#print axioms NDCSGeneral.gcd30_squarefree_noncoverage
+#print axioms NDCSGeneral.weak_intersection_verified
